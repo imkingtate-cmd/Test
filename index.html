@@ -1,0 +1,1902 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SOVEREIGN">
+<title>SOVEREIGN — KING TATE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet"></noscript>
+<style>
+html,body{background:#000005!important;margin:0;padding:0;}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;overflow:hidden;}
+body{color:#e8e8ff;font-family:'Rajdhani','Arial Narrow',sans-serif;background:#000005;overscroll-behavior:none;}
+:root{
+  --void:#000005;--panel:#080814;--panel2:#0c0c1c;
+  --border:#1a1a3a;--border2:#252550;--border3:#3030aa;
+  --gojo:#7000ff;--gojo2:#9440ff;--gojo3:#cc88ff;
+  --mana:#4488ff;--mana2:#66aaff;--mana3:#99ccff;
+  --white:#e8e8ff;--dim:#aaaacc;--ghost:#666688;
+  --red:#ff3322;--red2:#cc1100;
+  --green:#00cc66;--green2:#00ff88;
+  --gold:#ddaa22;--gold2:#ffcc44;
+  --pink:#ff2878;--pink2:#ff6aa0;
+}
+.void-bg{position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse at 50% 0%,rgba(112,0,255,.1) 0%,transparent 55%),radial-gradient(ellipse at 100% 100%,rgba(68,136,255,.07) 0%,transparent 50%);}
+.hex-grid{position:fixed;inset:0;pointer-events:none;z-index:0;background-image:linear-gradient(rgba(68,136,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(68,136,255,.025) 1px,transparent 1px);background-size:44px 44px;}
+.scanline{position:fixed;inset:0;pointer-events:none;z-index:1;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(68,136,255,.012) 2px,rgba(68,136,255,.012) 4px);}
+#pts{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
+.mp{position:absolute;border-radius:50%;animation:mpF linear infinite;}
+@keyframes mpF{0%{transform:translateY(110vh) scale(0);opacity:0;}5%{opacity:1;}95%{opacity:.4;}100%{transform:translateY(-80px) scale(1.2);opacity:0;}}
+.qf{position:fixed;inset:0;background:rgba(112,0,255,.05);pointer-events:none;z-index:8888;opacity:0;}
+.qf.pop{animation:qFl .4s ease forwards;}
+@keyframes qFl{0%{opacity:1;}100%{opacity:0;}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.3;}}
+@keyframes pulse{0%,100%{opacity:.7;}50%{opacity:1;}}
+
+/* ── AWAKENING ── */
+#awk{position:fixed;inset:0;z-index:9999;background:#000005;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .7s ease;}
+#awk.fo{opacity:0;pointer-events:none;}
+#awk.gone{display:none;}
+.ag{width:120px;height:120px;margin-bottom:22px;position:relative;}
+.ar{position:absolute;inset:0;border-radius:50%;opacity:0;animation:rO 2.8s ease-out forwards;}
+.ar:nth-child(1){border:1px solid var(–gojo);animation-delay:0s;}
+.ar:nth-child(2){border:1px solid var(–mana);animation-delay:.3s;}
+.ar:nth-child(3){border:1px solid rgba(255,255,255,.3);animation-delay:.6s;}
+.ar:nth-child(4){border:1px solid var(–gojo2);animation-delay:.9s;transform:scale(.55);}
+@keyframes rO{0%{transform:scale(.08);opacity:.9;}100%{transform:scale(1.7);opacity:0;}}
+.ac{position:absolute;inset:24px;border-radius:50%;background:radial-gradient(circle,var(–gojo) 0%,var(–mana) 50%,transparent 80%);animation:cP 1.6s ease-in-out infinite;box-shadow:0 0 30px var(–gojo),0 0 60px var(–mana),0 0 100px rgba(112,0,255,.25);}
+@keyframes cP{0%,100%{transform:scale(.88);}50%{transform:scale(1.12);}}
+.ai{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(255,255,255,.06);animation:iS 20s linear infinite;}
+.ai::before{content:’’;position:absolute;top:50%;left:-1px;right:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.2),transparent);}
+@keyframes iS{to{transform:rotate(360deg);}}
+.aw-sys{font-family:‘Orbitron’,monospace;font-size:9px;letter-spacing:4px;color:var(–mana2);margin-bottom:8px;opacity:0;animation:fadeUp .7s ease .6s forwards;}
+.aw-title{font-family:‘Orbitron’,monospace;font-size:26px;font-weight:900;letter-spacing:6px;color:#fff;text-shadow:0 0 20px var(–gojo),0 0 50px var(–mana);margin-bottom:4px;opacity:0;animation:fadeUp .7s ease .8s forwards;}
+.aw-hunter{font-family:‘Share Tech Mono’,monospace;font-size:10px;letter-spacing:3px;color:var(–mana2);margin-bottom:30px;opacity:0;animation:fadeUp .7s ease 1s forwards;}
+.aw-card{background:rgba(112,0,255,.12);border:1px solid rgba(112,0,255,.4);border-radius:5px;padding:12px 20px;text-align:center;max-width:290px;opacity:0;animation:fadeUp .7s ease 1.2s forwards;}
+.aw-card-title{font-family:‘Orbitron’,monospace;font-size:9px;color:var(–gojo3);letter-spacing:2px;margin-bottom:5px;}
+.aw-card-body{font-size:12px;color:#ccccee;line-height:1.7;}
+.aw-quote{font-family:‘Rajdhani’,sans-serif;font-size:13px;color:var(–gojo3);font-style:italic;text-align:center;max-width:260px;margin-top:10px;line-height:1.6;opacity:0;animation:fadeUp .7s ease 1.4s forwards;}
+.aw-prog{width:220px;height:2px;background:#252550;border-radius:1px;overflow:hidden;margin-top:22px;opacity:0;animation:fadeUp .7s ease 1.5s forwards;}
+.aw-prog-fill{height:100%;width:0%;background:linear-gradient(90deg,var(–gojo),var(–mana),rgba(255,255,255,.8));box-shadow:0 0 8px var(–gojo);animation:lF 2.2s ease 1.6s forwards;}
+@keyframes lF{to{width:100%;}}
+
+/* ── APP SHELL ── */
+#app{display:flex;position:fixed;inset:0;flex-direction:column;z-index:2;background:#000005;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);}
+/* app always visible */
+
+/* ── HEADER ── */
+.hdr{flex-shrink:0;padding:10px 16px 8px;position:relative;background:linear-gradient(180deg,rgba(112,0,255,.07) 0%,transparent);border-bottom:1px solid var(–border);}
+.hdr::after{content:’’;position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(–gojo),var(–mana),transparent);opacity:.5;}
+.hdr-row{display:flex;justify-content:space-between;align-items:center;}
+.hdr-title{font-family:‘Orbitron’,monospace;font-size:15px;font-weight:900;letter-spacing:4px;color:#fff;text-shadow:0 0 15px var(–gojo),0 0 30px var(–mana);}
+.hdr-sub{font-family:‘Share Tech Mono’,monospace;font-size:7px;color:var(–ghost);letter-spacing:2px;margin-top:1px;}
+.rank-pill{display:inline-block;padding:3px 10px;border:1px solid var(–mana);border-radius:2px;font-family:‘Orbitron’,monospace;font-size:8px;color:var(–mana2);letter-spacing:2px;background:rgba(68,136,255,.1);margin-bottom:2px;}
+.hdr-date{font-family:‘Share Tech Mono’,monospace;font-size:7px;color:var(–ghost);}
+
+/* ── NAV TABS ── */
+.nav-wrap{flex-shrink:0;padding:5px 12px 3px;border-bottom:1px solid var(–border);}
+.nav-tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;}
+.nav-tabs::-webkit-scrollbar{display:none;}
+.nt{flex-shrink:0;padding:5px 10px;background:var(–void);border:1px solid var(–border);border-radius:3px;color:var(–ghost);font-family:‘Orbitron’,monospace;font-size:7px;letter-spacing:2px;cursor:pointer;transition:all .2s;white-space:nowrap;}
+.nt.active{background:rgba(112,0,255,.15);border-color:var(–gojo);color:var(–gojo3);}
+
+/* ── SCROLL ── */
+.sa{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;}
+.sa::-webkit-scrollbar{display:none;}
+.sec{display:none;padding:10px 14px 20px;}
+.sec.active{display:block;animation:fadeUp .2s ease;}
+
+/* ── HUNTER CARD ── */
+.hc{margin:10px 14px 8px;position:relative;border-radius:8px;overflow:hidden;background:linear-gradient(135deg,#080814,#0c0c1c);border:1px solid var(–border2);}
+.hc::before{content:’’;position:absolute;inset:0;background:linear-gradient(135deg,rgba(112,0,255,.06),rgba(68,136,255,.04));pointer-events:none;}
+.hc-top-line{position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(–gojo),var(–mana),transparent);}
+.hc-inner{padding:13px;}
+.hc-row1{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;}
+.hc-name{font-family:‘Orbitron’,monospace;font-size:17px;font-weight:900;color:#e8e8ff;text-shadow:0 0 15px var(–gojo);letter-spacing:2px;}
+.hc-class{font-family:‘Share Tech Mono’,monospace;font-size:8px;color:var(–mana2);letter-spacing:2px;margin-top:2px;}
+.hc-lvl{font-family:‘Orbitron’,monospace;font-size:34px;font-weight:900;color:var(–mana2);line-height:1;text-align:right;text-shadow:0 0 20px var(–mana);}
+.hc-lvl-lbl{font-family:‘Share Tech Mono’,monospace;font-size:7px;color:var(–ghost);letter-spacing:2px;text-align:right;}
+.hc-div{height:1px;background:linear-gradient(90deg,transparent,var(–border3),transparent);margin-bottom:10px;}
+.hc-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px;}
+.hc-stat{background:#03030a;border:1px solid var(–border);border-radius:4px;padding:6px 4px;text-align:center;position:relative;overflow:hidden;}
+.hc-stat::before{content:’’;position:absolute;top:0;left:0;right:0;height:1px;background:var(–gojo);opacity:.3;}
+.hc-sv{font-family:‘Orbitron’,monospace;font-size:15px;font-weight:700;color:var(–mana2);}
+.hc-sl{font-family:‘Share Tech Mono’,monospace;font-size:7px;color:var(–ghost);letter-spacing:1px;margin-top:1px;}
+.xp-row{display:flex;justify-content:space-between;font-family:‘Share Tech Mono’,monospace;font-size:8px;color:var(–ghost);margin-bottom:3px;}
+.xp-track{height:6px;background:#03030a;border-radius:3px;overflow:hidden;border:1px solid var(–border);margin-bottom:8px;}
+.xp-fill{height:100%;border-radius:3px;transition:width .7s ease;background:linear-gradient(90deg,var(–gojo),var(–mana),rgba(255,255,255,.6));box-shadow:0 0 10px var(–gojo);}
+.hc-chips{display:flex;gap:6px;}
+.chip{flex:1;background:#03030a;border:1px solid var(–border);border-radius:4px;padding:5px;text-align:center;}
+.chip-val{font-family:‘Orbitron’,monospace;font-size:13px;color:var(–mana2);}
+.chip-lbl{font-family:‘Share Tech Mono’,monospace;font-size:7px;color:var(–ghost);letter-spacing:1px;margin-top:1px;}
+
+/* ── SCORE ROW ── */
+.score-row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 14px 8px;}
+.sc{background:var(–panel);border:1px solid var(–border);border-radius:6px;padding:9px;text-align:center;position:relative;overflow:hidden;}
+.sc::after{content:’’;position:absolute;bottom:0;left:0;right:0;height:1px;}
+.sc-h::after{background:linear-gradient(90deg,transparent,var(–mana),transparent);}
+.sc-b::after{background:linear-gradient(90deg,transparent,var(–red),transparent);}
+.sc-m::after{background:linear-gradient(90deg,transparent,var(–gojo3),transparent);}
+.sc-v{font-family:‘Orbitron’,monospace;font-size:20px;font-weight:900;line-height:1;}
+.sc-h .sc-v{color:var(–mana2);}
+.sc-b .sc-v{color:var(–red);}
+.sc-m .sc-v{color:var(–gojo3);}
+.sc-l{font-family:‘Share Tech Mono’,monospace;font-size:7px;color:var(–ghost);letter-spacing:2px;margin-top:2px;}
+
+/* ── MOMENTUM SCORE ── */
+.momentum-wrap{margin:0 14px 8px;background:linear-gradient(135deg,rgba(112,0,255,.1),rgba(68,136,255,.05));border:1px solid var(–border2);border-radius:8px;padding:12px;position:relative;overflow:hidden;}
+.momentum-wrap::before{content:’’;position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(–gojo),var(–mana),transparent);}
+.mom-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
+.mom-title{font-family:‘Orbitron’,monospace;font-size:8px;letter-spacing:3px;color:var(–ghost);}
+.mom-score{font-family:‘Orbitron’,monospace;font-size:28px;font-weight:900;text-shadow:0 0 15px currentColor;line-height:1;}
+.mom-bar{height:5px;background:rgba(255,255,255,.05);border-radius:3px;overflow:hidden;margin-bottom:5px;}
+.mom-fill{height:100%;border-radius:3px;transition:width .8s ease;}
+.mom-label{font-family:‘Share Tech Mono’,monospace;font-size:8px;}
+
+/* ── INTELLIGENT ALERT ── */
+.intel-alert{margin:0 14px 8px;border-radius:6px;padding:10px 12px;position:relative;overflow:hidden;}
+.ia-critical{background:rgba(204,17,0,.1);border:1px solid rgba(255,51,34,.4);}
+.ia-warning{background:rgba(221,170,34,.08);border:1px solid rgba(255,200,0,.3);}
+.ia-info{background:rgba(112,0,255,.08);border:1px solid rgba(112,0,255,.25);}
+.ia-good{background:rgba(0,204,102,.07);border:1px solid rgba(0,204,102,.25);}
+.ia-title{font-family:‘Orbitron’,monospace;font-size:8px;letter-spacing:2px;margin-bottom:4px;animation:blink 2s infinite;}
+.ia-critical .ia-title{color:var(–red);}
+.ia-warning .ia-title{color:var(–gold2);}
+.ia-info .ia-title{color:var(–gojo3);}
+.ia-good .ia-title{color:var(–green2);}
+.ia-body{font-size:12px;color:var(–dim);line-height:1.5;}
+.ia-action{font-family:‘Share Tech Mono’,monospace;font-size:9px;color:var(–mana2);margin-top:5px;letter-spacing:1px;}
+
+/* ── IVY BAR ── */
+.ivy-bar{margin:0 14px 6px;background:rgba(0,204,102,.07);border:1px solid rgba(0,204,102,.2);border-radius:6px;padding:9px 12px;}
+.ivy-bar-title{font-family:‘Orbitron’,monospace;font-size:8px;letter-spacing:2px;color:var(–green2);margin-bottom:5px;}
+.ivy-track{height:5px;background:#03030a;border-radius:3px;overflow:hidden;margin-bottom:4px;}
+.ivy-fill{height:100%;background:linear-gradient(90deg,var(–green),var(–green2));border-radius:3px;transition:width .5s;box-shadow:0 0 6px var(–green);}
+.ivy-row{display:flex;justify-content:space-between;font-family:‘Share Tech Mono’,monospace;font-size:8px;}
+
+/* ── GAP ANALYSIS ── */
+.gap-card{margin:0 14px 8px;background:var(–panel);border:1px solid var(–border2);border-radius:8px;overflow:hidden;}
+.gap-hdr{padding:8px 12px;background:var(–panel2);border-bottom:1px solid var(–border);font-family:‘Orbitron’,monospace;font-size:8px;letter-spacing:2px;color:var(–gojo3);}
+.gap-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(–border);}
+.gap-item{background:var(–panel);padding:10px 12px;}
+.gap-lbl{font-family:‘Share Tech Mono’,monospace;font-size:7px;color:var(–ghost);letter-spacing:1px;margin-bottom:3px;text-transform:uppercase;}
+.gap-val{font-family:‘Orbitron’,monospace;font-size:16px;font-weight:900;}
+.gap-sub{font-family:‘Share Tech Mono’,monospace;font-size:8px;color:var(–ghost);margin-top:2px;}
+
+/* ── CREATOR HEALTH ── */
+.ch-card{margin:0 14px 8px;background:var(–panel);border:1px solid var(–border);border-radius:8px;overflow:hidden;}
+.ch-hdr{padding:8px 12px;background:var(–panel2);border-bottom:1px solid var(–border);font-family:‘Orbitron’,monospace;font-size:8px;letter-spacing:2px;color:var(–ghost);}
+.ch-row{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-bottom:1px solid var(–border);}
+.ch-row:last-child{border-bottom:none;}
+.ch-name{font-family:‘Orbitron’,monospace;font-size:10px;letter-spacing:2px;}
+.ch-status{display:flex;align-items:center;gap:6px;}
+.ch-dot{width:8px;height:8px;border-radius:50%;}
+.ch-stat-text{font-family:‘Share Tech Mono’,monospace;font-size:8px;}
+
+/* ── GATE / BANNER ── */
+.gate-banner{margin:0 14px 8px;background:rgba(112,0,255,.08);border:1px solid rgba(112,0,255,.25);border-radius:6px;padding:10px 12px;display:flex;gap:10px;align-items:center;}
+.gate-icon{font-size:18px;flex-shrink:0;}
+.gate-title{font-family:‘Orbitron’,monospace;font-size:9px;letter-spacing:2px;color:var(–gojo3);}
+.gate-desc{font-family:‘Share Tech Mono’,monospace;font-size:9px;color:var(–ghost);margin-top:2px;}
+
+/* ── SECTION HEADER ── */
+.sh{font-family:‘Orbitron’,monospace;font-size:7px;letter-spacing:3px;color:var(–ghost);margin-bottom:8px;padding:3px 0;border-bottom:1px solid var(–border);display:flex;align-items:center;gap:6px;}
+.sh::after{content:’’;flex:1;height:1px;background:linear-gradient(90deg,var(–border),transparent);}
+
+/* ── QUEST GROUPS ── */
+.qg{background:var(–panel);border:1px solid var(–border);border-radius:6px;margin-bottom:8px;overflow:hidden;}
+.qg-hdr{padding:9px 12px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;user-select:none;}
+.qg-title{font-family:‘Orbitron’,monospace;font-size:9px;color:var(–gojo3);display:flex;align-items:center;gap:6px;}
+.qg-count{font-family:‘Share Tech Mono’,monospace;font-size:8px;color:var(–ghost);font-weight:normal;}
+.qg-xp{font-family:‘Share Tech Mono’,monospace;font-size:9px;color:var(–mana2);}
+.qg-prog{height:2px;background:var(–border);overflow:hidden;}
+.qg-fill{height:100%;background:linear-gradient(90deg,var(–gojo),var(–mana));transition:width .4s ease;}
+.qi{display:flex;align-items:flex-start;gap:10px;padding:9px 12px;border-top:1px solid var(–border);cursor:pointer;transition:background .15s;}
+.qi:hover{background:rgba(112,0,255,.04);}
+.qi.done{opacity:.5;}
+.qc{width:20px;height:20px;border:1px solid var(–border3);border-radius:3px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:11px;color:var(–void);transition:all .2s;margin-top:1px;}
+.qc.on{background:linear-gradient(135deg,var(–gojo),var(–mana));border-color:var(–gojo);box-shadow:0 0 6px rgba(112,0,255,.4);}
+.q-name{font-size:13px;color:#e8e8ff;line-height:1.4;}
+.qi.done .q-name{text-decoration:line-through;color:var(–ghost);}
+.q-meta{display:flex;gap:4px;margin-top:3px;flex-wrap:wrap;align-items:center;}
+.q-xp{font-family:‘Share Tech Mono’,monospace;font-size:8px;color:var(–mana2);}
+.tag{font-family:‘Share Tech Mono’,monospace;font-size:7px;padding:1px 5px;border-radius:2px;letter-spacing:1px;}
+.t-hunt{background:rgba(68,136,255,.1);color:var(–mana2);border:1px solid rgba(68,136,255,.2);}
+.t-body{background:rgba(255,51,34,.1);color:#ff6644;border:1px solid rgba(255,51,34,.2);}
+.t-mind{background:rgba(112,0,255,.1);color:var(–gojo3);border:1px solid rgba(112,0,255,.2);}
+.t-legacy{background:rgba(0,204,102,.08);color:var(–green2);border:1px solid rgba(0,204,102,.15);}
+.t-vault{background:rgba(221,170,34,.1);color:var(–gold2);border:1px solid rgba(221,170,34,.15);}
+.t-code{background:rgba(255,255,255,.05);color:var(–dim);border:1px solid var(–border2);}
+.t-critical{background:rgba(204,17,0,.12);color:#ff6644;border:1px solid rgba(204,17,0,.25);}
+
+/* ── WEEK TRACK ── */
+.wt{display:flex;gap:5px;margin-bottom:10px;}
+.wd{flex:1;aspect-ratio:1;background:var(–panel);border:1px solid var(–border);border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;}
+.wd.done{background:rgba(112,0,255,.08);border-color:var(–gojo);}
+.wd.today{border-color:var(–mana);box-shadow:0 0 8px rgba(68,136,255,.2);}
+.wd-l{font-family:‘Share Tech Mono’,monospace;font-size:7px;letter-spacing:1px;color:var(–ghost);}
+.wd.done .wd-l,.wd.today .wd-l{color:var(–mana2);}
+.wd-d{width:5px;height:5px;border-radius:50%;background:var(–border2);margin-top:3px;}
+.wd.done .wd-d{background:var(–gojo);box-shadow:0 0 5px var(–gojo);}
+.wd.today .wd-d{background:var(–mana);box-shadow:0 0 5px var(–mana);}
+
+/* ── DM COUNTER ── */
+.dmc{background:rgba(255,40,120,.07);border:1px solid rgba(255,40,120,.2);border-radius:6px;padding:12px;margin-bottom:10px;}
+.dmc-val{font-family:‘Orbitron’,monospace;font-size:38px;font-weight:900;color:var(–pink);line-height:1;}
+.dmc-track{height:4px;background:rgba(255,40,120,.1);border-radius:2px;overflow:hidden;margin:7px 0;}
+.dmc-fill{height:100%;background:linear-gradient(90deg,var(–pink),var(–gojo));border-radius:2px;transition:width .3s;}
+.dmc-btns{display:flex;gap:5px;}
+.dmc-btn{flex:1;padding:8px;border-radius:3px;font-family:‘Orbitron’,monospace;font-size:8px;letter-spacing:1px;cursor:pointer;text-align:center;border:1px solid;transition:all .2s;}
+.dmc-btn-pink{background:rgba(255,40,120,.1);border-color:var(–pink);color:var(–pink2);}
+.dmc-btn-gojo{background:rgba(112,0,255,.1);border-color:var(–gojo);color:var(–gojo3);}
+.dmc-btn-mana{background:rgba(68,136,255,.1);border-color:var(–mana);color:var(–mana2);}
+.dmc-btn-ghost{background:transparent;border-color:var(–border);color:var(–ghost);}
+
+/* ── DM ENGINE ── */
+.dme-intent{font-family:‘Orbitron’,monospace;font-size:8px;letter-spacing:2px;padding:3px 10px;border-radius:10px;margin-bottom:8px;display:inline-block;}
+.dme-resp{background:#03030a;border:1px solid var(–border);border-radius:5px;padding:10px 12px;margin-bottom:7px;}
+.dme-resp-label{font-family:‘Orbitron’,monospace;font-size:7px;letter-spacing:2px;color:var(–gojo3);margin-bottom:5px;}
+.dme-resp-text{font-size:12px;color:#e8e8ff;line-height:1.7;white-space:pre-wrap;margin-bottom:7px;}
+.dme-copy{padding:5px 12px;background:rgba(68,136,255,.1);border:1px solid var(–mana);border-radius:3px;color:var(–mana2);font-family:‘Orbitron’,monospace;font-size:7px;letter-spacing:2px;cursor:pointer;}
+.dme-copy.ok{background:rgba(0,204,102,.1);border-color:var(–green);color:var(–green2);}
+
+/* ── FORMS ── */
+.inp{width:100%;background:#03030a;border:1px solid var(–border);border-radius:4px;color:#e8e8ff;font-family:‘Rajdhani’,sans-serif;font-size:14px;padding:9px 12px;outline:none;margin-bottom:7px;}
+.inp:focus{border-color:var(–gojo);}
+.inp::placeholder{color:#444466;}
+.ta{width:100%;background:#03030a;border:1px solid var(–border);border-radius:4px;color:#e8e8ff;font-family:‘Rajdhani’,sans-serif;font-size:13px;padding:9px 12px;outline:none;min-height:75px;resize:none;margin-bottom:7px;line-height:1.6;}
+.ta:focus{border-color:var(–gojo);}
+.ta::placeholder{color:#444466;}
+.sel{width:100%;background:#03030a;border:1px solid var(–border);border-radius:4px;color:#e8e8ff;font-family:‘Rajdhani’,sans-serif;font-size:13px;padding:9px 12px;outline:none;-webkit-appearance:none;margin-bottom:7px;}
+.sel:focus{border-color:var(–gojo);}
+.fr{display:flex;gap:6px;}
+.btn{width:100%;padding:10px;background:rgba(112,0,255,.15);border:1px solid var(–gojo);border-radius:4px;color:var(–gojo3);font-family:‘Orbitron’,monospace;font-size:9px;letter-spacing:2px;cursor:pointer;text-align:center;margin-bottom:7px;transition:all .2s;}
+.btn:active{background:rgba(112,0,255,.3);}
+.btn-green{background:rgba(0,204,102,.12);border-color:var(–green);color:var(–green2);}
+.btn-gold{background:rgba(221,170,34,.1);border-color:var(–gold);color:var(–gold2);}
+
+/* ── CREATOR TOGGLE ── */
+.cr-toggle{display:flex;gap:6px;margin-bottom:10px;}
+.cr-btn{flex:1;padding:8px;border-radius:4px;font-family:‘Orbitron’,monospace;font-size:8px;letter-spacing:2px;cursor:pointer;text-align:center;border:1px solid var(–border);color:var(–ghost);background:#03030a;transition:all .2s;}
+.cr-india{background:rgba(112,0,255,.15);border-color:var(–gojo);color:var(–gojo3);}
+.cr-jada{background:rgba(255,40,120,.12);border-color:var(–pink);color:var(–pink2);}
+
+/* ── REV CARD ── */
+.rev-card{background:linear-gradient(135deg,rgba(112,0,255,.1),rgba(68,136,255,.05));border:1px solid var(–border2);border-radius:8px;padding:14px;margin-bottom:10px;position:relative;overflow:hidden;}
+.rev-card::before{content:’’;position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(–gojo),var(–mana),transparent);}
+.rev-main{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;}
+.rev-total{font-family:‘Orbitron’,monospace;font-size:30px;font-weight:900;color:#fff;text-shadow:0 0 15px rgba(112,0,255,.4);line-height:1;}
+.rev-cut-val{font-family:‘Orbitron’,monospace;font-size:22px;font-weight:900;color:var(–green2);text-shadow:0 0 10px rgba(0,204,102,.3);}
+.rev-bar{height:4px;background:rgba(255,255,255,.05);border-radius:2px;overflow:hidden;margin-bottom:4px;}
+.rev-bar-fill{height:100%;background:linear-gradient(90deg,var(–gojo),var(–mana));border-radius:2px;transition:width .5s;}
+.rev-meta{display:flex;justify-content:space-between;font-family:‘Share Tech Mono’,monospace;font-size:8px;color:var(–ghost);}
+
+/* ── NOTE TYPES ── */
+.nt-types{display:flex;gap:5px;margin-bottom:7px;}
+.nt-btn{flex:1;padding:7px 4px;border-radius:3px;font-family:‘Orbitron’,monospace;font-size:7px;letter-spacing:1px;cursor:pointer;text-align:center;border:1px solid;transition:all .2s;}
+.nt-win{background:rgba(0,204,102,.08);border-color:var(–green);color:var(–green2);}
+.nt-focus{background:rgba(221,170,34,.08);border-color:var(–gold);color:var(–gold2);}
+.nt-action{background:rgba(68,136,255,.08);border-color:var(–mana);color:var(–mana2);}
+.nt-btn.sel{filter:brightness(1.5);box-shadow:0 0 8px currentColor;}
+
+/* ── CAPTION ENGINE ── */
+.cap-out{background:#03030a;border:1px solid var(–border);border-radius:5px;padding:11px 12px;margin-bottom:8px;}
+.cap-plat-hdr{font-family:‘Orbitron’,monospace;font-size:8px;letter-spacing:2px;margin-bottom:6px;}
+.cap-text{font-size:12px;color:#e8e8ff;line-height:1.6;white-space:pre-wrap;margin-bottom:6px;}
+.cap-tags{display:flex;flex-wrap:wrap;gap:3px;margin-bottom:7px;}
+.cap-tag{font-family:‘Share Tech Mono’,monospace;font-size:8px;padding:2px 6px;border-radius:10px;background:rgba(112,0,255,.08);color:var(–gojo3);border:1px solid rgba(112,0,255,.15);cursor:pointer;}
+.cap-acts{display:flex;gap:5px;}
+.cap-copy{padding:6px 10px;border-radius:3px;font-family:‘Orbitron’,monospace;font-size:7px;letter-spacing:1px;cursor:pointer;}
+.cap-copy-cap{background:rgba(112,0,255,.1);border:1px solid var(–gojo);color:var(–gojo3);}
+.cap-copy-hash{background:rgba(68,136,255,.08);border:1px solid var(–mana);color:var(–mana2);}
+.cap-copy.ok{background:rgba(0,204,102,.1);border-color:var(–green);color:var(–green2);}
+.cap-regen{background:transparent;border:1px solid var(–border);color:var(–ghost);padding:6px 10px;border-radius:3px;font-family:‘Orbitron’,monospace;font-size:7px;cursor:pointer;}
+
+/* ── VAULT / FINANCE ── */
+.vault-hero{background:linear-gradient(135deg,rgba(0,204,102,.08),rgba(68,136,255,.04));border:1px solid rgba(0,204,102,.2);border-radius:8px;padding:14px;margin-bottom:10px;position:relative;overflow:hidden;}
+.vault-hero::before{content:’’;position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(–green2),var(–mana),transparent);}
+.vault-total{font-family:‘Orbitron’,monospace;font-size:34px;font-weight:900;color:var(–green2);text-shadow:0 0 15px rgba(0,204,102,.4);line-height:1;margin-bottom:4px;}
+.split-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px;}
+.split-box{background:rgba(0,0,10,.5);border:1px solid var(–border);border-radius:4px;padding:9px;text-align:center;}
+.split-pct{font-family:‘Orbitron’,monospace;font-size:20px;font-weight:900;}
+.split-lbl{font-family:‘Share Tech Mono’,monospace;font-size:7px;color:var(–ghost);letter-spacing:1px;margin-top:2px;}
+.split-amt{font-family:‘Orbitron’,monospace;font-size:11px;color:var(–dim);margin-top:2px;}
+
+/* ── INCOME LOG ── */
+.inc-item{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(–border);}
+.inc-item:last-child{border-bottom:none;}
+.inc-source{font-size:13px;font-weight:600;color:#e8e8ff;}
+.inc-date{font-family:‘Share Tech Mono’,monospace;font-size:8px;color:var(–ghost);margin-top:1px;}
+.inc-amt{font-family:‘Orbitron’,monospace;font-size:14px;color:var(–green2);}
+
+/* ── MILESTONES ── */
+.ms{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(–border);}
+.ms:last-child{border-bottom:none;}
+.ms-icon{font-size:17px;flex-shrink:0;}
+.ms-title{flex:1;font-size:13px;color:#e8e8ff;}
+.ms-title.done{text-decoration:line-through;color:var(–ghost);}
+.ms-target{font-family:‘Share Tech Mono’,monospace;font-size:8px;color:var(–mana2);}
+.ms-mini-bar{height:3px;background:var(–border);border-radius:2px;overflow:hidden;margin-top:3px;}
+.ms-mini-fill{height:100%;background:linear-gradient(90deg,var(–gojo),var(–mana));border-radius:2px;}
+
+/* ── LAWS ── */
+.law{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(–border);}
+.law:last-child{border-bottom:none;}
+.law-n{font-family:‘Orbitron’,monospace;font-size:13px;color:var(–mana2);flex-shrink:0;width:22px;padding-top:2px;}
+.law-t{font-size:13px;font-weight:700;color:#e8e8ff;}
+.law-s{font-size:11px;color:var(–ghost);margin-top:2px;line-height:1.5;}
+
+/* ── JOURNAL ── */
+.j-block{background:var(–panel);border:1px solid var(–border2);border-radius:6px;margin-bottom:8px;overflow:hidden;position:relative;}
+.j-block::before{content:’’;position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(–gojo),var(–mana),transparent);}
+.j-head{padding:9px 12px;background:var(–panel2);border-bottom:1px solid var(–border);display:flex;justify-content:space-between;}
+.j-title{font-family:‘Orbitron’,monospace;font-size:9px;letter-spacing:2px;color:var(–gojo3);}
+.j-tag{font-family:‘Share Tech Mono’,monospace;font-size:8px;color:var(–ghost);}
+.j-area{width:100%;background:transparent;border:none;color:#e8e8ff;font-family:‘Rajdhani’,sans-serif;font-size:13px;padding:11px 12px;min-height:80px;outline:none;line-height:1.7;resize:none;}
+.j-area::placeholder{color:#444466;}
+.j-foot{padding:7px 12px;border-top:1px solid var(–border);display:flex;justify-content:space-between;align-items:center;}
+.j-prompt{font-family:‘Share Tech Mono’,monospace;font-size:8px;color:#444466;font-style:italic;flex:1;padding-right:8px;line-height:1.5;}
+.j-save{padding:5px 12px;background:rgba(112,0,255,.12);border:1px solid var(–gojo);border-radius:3px;color:var(–gojo3);font-family:‘Orbitron’,monospace;font-size:8px;letter-spacing:2px;cursor:pointer;}
+
+/* ── RATINGS ── */
+.r-row{display:flex;gap:4px;flex-wrap:wrap;margin:6px 0 10px;}
+.r-btn{flex:1;min-width:26px;padding:7px 2px;background:#03030a;border:1px solid var(–border);border-radius:3px;text-align:center;font-family:‘Orbitron’,monospace;font-size:10px;color:var(–ghost);cursor:pointer;transition:all .2s;}
+.r-btn.sel{background:rgba(112,0,255,.2);border-color:var(–gojo);color:var(–gojo3);box-shadow:0 0 6px rgba(112,0,255,.25);}
+
+/* ── AFFIRMATIONS ── */
+.aff{background:linear-gradient(135deg,rgba(112,0,255,.07),rgba(68,136,255,.03));border:1px solid rgba(112,0,255,.2);border-radius:6px;padding:12px 14px;margin-bottom:6px;position:relative;overflow:hidden;}
+.aff::before{content:’’;position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(–gojo),transparent);}
+.aff-num{font-family:‘Share Tech Mono’,monospace;font-size:8px;color:var(–gojo3);margin-bottom:4px;letter-spacing:2px;}
+.aff-text{font-family:‘Rajdhani’,sans-serif;font-size:14px;color:#e8e8ff;line-height:1.7;font-style:italic;}
+
+/* ── SHADOW LOG ── */
+.shadow-entry{background:#03030a;border:1px solid var(–border);border-radius:4px;padding:9px 11px;margin-bottom:5px;}
+.se-date{font-family:‘Share Tech Mono’,monospace;font-size:7px;color:#444466;margin-bottom:3px;}
+.se-text{font-size:12px;color:#886688;line-height:1.5;}
+
+/* ── INVOICE ── */
+.inv-prev{background:#03030a;border:1px solid var(–border2);border-radius:5px;padding:14px;margin-top:8px;}
+.inv-brand{font-family:‘Orbitron’,monospace;font-size:14px;font-weight:900;color:var(–gojo3);}
+.inv-row{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(–border);font-size:12px;}
+.inv-row:last-child{border-bottom:none;}
+.inv-total{font-family:‘Orbitron’,monospace;font-size:18px;color:var(–green2);text-align:right;margin-top:8px;}
+
+/* ── FREEDOM MILESTONES ── */
+.fm{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(–border);cursor:pointer;}
+.fm:last-child{border-bottom:none;}
+.fm-icon{font-size:17px;flex-shrink:0;}
+.fm-text{flex:1;font-size:13px;}
+.fm-check{font-size:14px;flex-shrink:0;}
+
+/* ── BOTTOM NAV ── */
+.bnav{flex-shrink:0;background:rgba(0,0,5,.98);border-top:1px solid var(–border);padding:5px 0 7px;position:relative;}
+.bnav::before{content:’’;position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(–gojo),var(–mana),transparent);opacity:.5;}
+.bnav-inner{display:flex;justify-content:space-around;}
+.bnb{display:flex;flex-direction:column;align-items:center;gap:2px;padding:3px 5px;background:none;border:none;color:var(–ghost);cursor:pointer;min-width:38px;}
+.bnb.active{color:var(–mana2);}
+.bnb.active .bnic{filter:drop-shadow(0 0 5px var(–mana));}
+.bnic{font-size:16px;}
+.bnl{font-family:‘Orbitron’,monospace;font-size:6px;letter-spacing:1px;}
+
+/* ── TOAST / MODAL ── */
+#toast{position:fixed;top:68px;left:50%;transform:translateX(-50%) translateY(-10px);background:#0c0c1c;border:1px solid var(–gojo);border-radius:4px;padding:7px 18px;font-family:‘Orbitron’,monospace;font-size:10px;letter-spacing:2px;color:var(–gojo3);box-shadow:0 0 20px rgba(112,0,255,.4);z-index:9998;opacity:0;transition:all .3s;pointer-events:none;white-space:nowrap;}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+#lvl-modal{position:fixed;inset:0;background:rgba(0,0,5,.96);z-index:9997;display:none;align-items:center;justify-content:center;backdrop-filter:blur(16px);}
+#lvl-modal.show{display:flex;animation:shake .5s ease;}
+@keyframes shake{0%,100%{transform:translate(0);}10%{transform:translate(-4px,2px);}20%{transform:translate(4px,-2px);}30%{transform:translate(-3px,3px);}40%{transform:translate(3px,-1px);}50%{transform:translate(-2px,2px);}60%{transform:translate(2px,-3px);}70%{transform:translate(-3px,1px);}80%{transform:translate(3px,2px);}90%{transform:translate(-1px,-2px);}}
+.lvl-box{background:var(–panel);border:1px solid var(–gojo);border-radius:8px;padding:30px 22px;text-align:center;max-width:300px;width:88%;box-shadow:0 0 40px var(–gojo),0 0 80px var(–mana);animation:lvlIn .5s ease;position:relative;overflow:hidden;}
+.lvl-box::before{content:’’;position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(–gojo),var(–mana),transparent);}
+@keyframes lvlIn{from{transform:scale(.7);opacity:0;}to{transform:scale(1);opacity:1;}}
+.lvl-sys{font-family:‘Orbitron’,monospace;font-size:8px;letter-spacing:3px;color:var(–mana2);margin-bottom:6px;animation:blink 1.5s infinite;}
+.lvl-title{font-family:‘Orbitron’,monospace;font-size:22px;font-weight:900;color:#e8e8ff;letter-spacing:4px;text-shadow:0 0 20px var(–gojo);margin-bottom:4px;}
+.lvl-num{font-family:‘Orbitron’,monospace;font-size:54px;font-weight:900;color:var(–mana2);line-height:1;text-shadow:0 0 30px var(–gojo),0 0 60px var(–mana);margin-bottom:12px;}
+.lvl-div{height:1px;background:linear-gradient(90deg,transparent,var(–gojo),var(–mana),transparent);margin-bottom:12px;}
+.lvl-desc{font-size:12px;color:var(–dim);line-height:1.6;margin-bottom:20px;}
+.lvl-btn{padding:10px 28px;background:rgba(112,0,255,.15);border:1px solid var(–gojo);border-radius:4px;color:var(–gojo3);font-family:‘Orbitron’,monospace;font-size:9px;letter-spacing:3px;cursor:pointer;}
+</style>
+
+</head>
+<body>
+<div class="void-bg"></div><div class="hex-grid"></div><div class="scanline"></div>
+<div id="pts"></div><div class="qf" id="qf"></div><div id="toast"></div>
+
+<!-- LEVEL UP MODAL -->
+
+<div id="lvl-modal">
+  <div class="lvl-box">
+    <div class="lvl-sys">[ SYSTEM NOTIFICATION ]</div>
+    <div class="lvl-title">LEVEL UP</div>
+    <div class="lvl-num" id="lvlNum">7</div>
+    <div class="lvl-div"></div>
+    <div class="lvl-desc" id="lvlDesc"></div>
+    <button class="lvl-btn" onclick="closeLvl()">[ ACCEPT ]</button>
+  </div>
+</div>
+
+<!-- AWAKENING -->
+
+<div id="awk">
+  <div class="ag">
+    <div class="ar"></div><div class="ar"></div><div class="ar"></div><div class="ar"></div>
+    <div class="ai"></div><div class="ac"></div>
+  </div>
+  <div class="aw-sys">[ SYSTEM ONLINE ]</div>
+  <div class="aw-title">SOVEREIGN</div>
+  <div class="aw-hunter">HUNTER: KING TATE</div>
+  <div class="aw-card">
+    <div class="aw-card-title">⚠ SYSTEM NOTICE</div>
+    <div class="aw-card-body">A new daily quest has arrived.<br>The gate is open.<br>Your sons are watching.</div>
+  </div>
+  <div class="aw-quote" id="awkQuote"></div>
+  <div class="aw-prog"><div class="aw-prog-fill"></div></div>
+</div>
+
+<!-- APP -->
+
+<div id="app">
+  <div class="hdr">
+    <div class="hdr-row">
+      <div><div class="hdr-title">SOVEREIGN</div><div class="hdr-sub">// HUNTER: KING TATE · MASTER OS</div></div>
+      <div style="text-align:right;">
+        <div class="rank-pill" id="rankPill">A-RANK</div>
+        <div class="hdr-date" id="hdrDate"></div>
+      </div>
+    </div>
+  </div>
+  <div class="nav-wrap">
+    <div class="nav-tabs">
+      <button class="nt active" onclick="showTab('brief',this)">BRIEFING</button>
+      <button class="nt" onclick="showTab('hunt',this)">THE HUNT</button>
+      <button class="nt" onclick="showTab('empire',this)">EMPIRE</button>
+      <button class="nt" onclick="showTab('body',this)">BODY</button>
+      <button class="nt" onclick="showTab('mind',this)">MIND</button>
+      <button class="nt" onclick="showTab('legacy',this)">LEGACY</button>
+      <button class="nt" onclick="showTab('vault',this)">VAULT</button>
+      <button class="nt" onclick="showTab('code',this)">THE CODE</button>
+      <button class="nt" onclick="showTab('journal',this)">JOURNAL</button>
+      <button class="nt" onclick="showTab('sovereign',this)">SOVEREIGN</button>
+    </div>
+  </div>
+
+  <!-- HUNTER CARD — always visible -->
+
+  <div class="hc">
+    <div class="hc-top-line"></div>
+    <div class="hc-inner">
+      <div class="hc-row1">
+        <div><div class="hc-name">KING TATE</div><div class="hc-class">◈ SOVEREIGN HUNTER · BUILDER · FATHER</div></div>
+        <div><div class="hc-lvl" id="hcLvl">6</div><div class="hc-lvl-lbl">LEVEL</div></div>
+      </div>
+      <div class="hc-div"></div>
+      <div class="hc-stats">
+        <div class="hc-stat"><div class="hc-sv" id="s-str">0</div><div class="hc-sl">STR</div></div>
+        <div class="hc-stat"><div class="hc-sv" id="s-int">0</div><div class="hc-sl">INT</div></div>
+        <div class="hc-stat"><div class="hc-sv" id="s-end">0</div><div class="hc-sl">END</div></div>
+        <div class="hc-stat"><div class="hc-sv" id="s-cha">0</div><div class="hc-sl">CHA</div></div>
+      </div>
+      <div class="xp-row"><span>EXPERIENCE</span><span id="xpTxt">95 / 200</span></div>
+      <div class="xp-track"><div class="xp-fill" id="xpFill" style="width:47.5%"></div></div>
+      <div class="hc-chips">
+        <div class="chip"><div class="chip-val" id="chipStreak">2</div><div class="chip-lbl">🔥 STREAK</div></div>
+        <div class="chip"><div class="chip-val" id="chipToday">0</div><div class="chip-lbl">⚡ TODAY</div></div>
+        <div class="chip"><div class="chip-val" id="chipDone">0</div><div class="chip-lbl">✓ DONE</div></div>
+        <div class="chip"><div class="chip-val" id="chipMom" style="color:var(--gold2);">--</div><div class="chip-lbl">MOMENTUM</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCORE ROW -->
+
+  <div class="score-row">
+    <div class="sc sc-h"><div class="sc-v" id="sc-hunt">0</div><div class="sc-l">HUNT</div></div>
+    <div class="sc sc-b"><div class="sc-v" id="sc-body">0</div><div class="sc-l">BODY</div></div>
+    <div class="sc sc-m"><div class="sc-v" id="sc-mind">0</div><div class="sc-l">MIND</div></div>
+  </div>
+
+  <div class="sa" id="sa">
+
+```
+<!-- ════ BRIEFING ════ -->
+<div class="sec active" id="sec-brief">
+  <!-- INTELLIGENT ALERT — auto-generated each open -->
+  <div id="intelAlert"></div>
+  <!-- BOYS PROMPT — every single day -->
+  <div style="background:rgba(255,40,120,.06);border:1px solid rgba(255,40,120,.2);border-radius:6px;padding:10px 12px;margin-bottom:8px;">
+    <div style="font-family:'Orbitron',monospace;font-size:8px;letter-spacing:2px;color:var(--pink2);margin-bottom:4px;">❤️ FOR THE BOYS</div>
+    <div style="font-size:13px;color:var(--dim);line-height:1.6;" id="boysPrompt">Loading...</div>
+  </div>
+  <!-- MOMENTUM SCORE -->
+  <div class="momentum-wrap">
+    <div class="mom-row">
+      <div>
+        <div class="mom-title">MOMENTUM SCORE</div>
+        <div style="font-family:'Share Tech Mono',monospace;font-size:8px;color:var(--ghost);margin-top:2px;" id="momLabel">Calculating...</div>
+      </div>
+      <div class="mom-score" id="momScore" style="color:var(--gold2);">--</div>
+    </div>
+    <div class="mom-bar"><div class="mom-fill" id="momFill" style="width:0%;background:linear-gradient(90deg,var(--red),var(--gold2),var(--green2));"></div></div>
+    <div style="font-family:'Share Tech Mono',monospace;font-size:8px;color:var(--ghost);" id="momSub">Complete quests to build momentum</div>
+  </div>
+  <!-- GAP ANALYSIS -->
+  <div class="gap-card">
+    <div class="gap-hdr">GAP ANALYSIS — YOUR TRAJECTORY</div>
+    <div class="gap-grid">
+      <div class="gap-item"><div class="gap-lbl">Current Revenue</div><div class="gap-val" id="gap-current" style="color:var(--mana2);">$2,000</div><div class="gap-sub">/month</div></div>
+      <div class="gap-item"><div class="gap-lbl">Target</div><div class="gap-val" id="gap-target" style="color:var(--gold2);">$15,000</div><div class="gap-sub">/month</div></div>
+      <div class="gap-item"><div class="gap-lbl">Gap to Ivy Green</div><div class="gap-val" id="gap-ivy" style="color:var(--green2);">$500</div><div class="gap-sub">$2,500 req.</div></div>
+      <div class="gap-item"><div class="gap-lbl">ETA to $15K</div><div class="gap-val" id="gap-eta" style="color:var(--gojo3);">~14mo</div><div class="gap-sub" id="gap-eta-sub">at current pace</div></div>
+      <div class="gap-item"><div class="gap-lbl">Creators Needed</div><div class="gap-val" id="gap-creators" style="color:var(--pink2);">8-10</div><div class="gap-sub">at $2K avg</div></div>
+      <div class="gap-item"><div class="gap-lbl">Runway</div><div class="gap-val" id="gap-runway" style="color:var(--green2);">--</div><div class="gap-sub" id="gap-runway-sub">days of savings</div></div>
+    </div>
+  </div>
+  <!-- CREATOR HEALTH -->
+  <div class="ch-card">
+    <div class="ch-hdr">CREATOR HEALTH MONITOR</div>
+    <div id="creatorHealth"></div>
+  </div>
+  <!-- IVY GREEN -->
+  <div class="ivy-bar">
+    <div class="ivy-bar-title">🌿 IVY GREEN — HACKENSACK NJ</div>
+    <div class="ivy-track"><div class="ivy-fill" id="ivyFill" style="width:0%"></div></div>
+    <div class="ivy-row"><span style="color:var(--green2);">$<span id="ivySaved">0</span> saved</span><span style="font-family:'Orbitron',monospace;font-size:10px;color:var(--green2);" id="ivyPct">0%</span><span style="color:var(--ghost);">Goal: $4,000</span></div>
+  </div>
+  <!-- GATE BANNER -->
+  <div class="gate-banner">
+    <div class="gate-icon">🌀</div>
+    <div><div class="gate-title" id="gateTitle">[ DAILY GATE OPEN ]</div><div class="gate-desc" id="gateDesc">Your daily quests await.</div></div>
+  </div>
+  <!-- MORNING CHECK-IN -->
+  <div class="sh">Morning Check-In</div>
+  <div class="j-block">
+    <div class="j-head"><div class="j-title">ENERGY CHECK-IN</div><div class="j-tag" id="energyDisplay">— / 10</div></div>
+    <div style="padding:10px 12px 6px;">
+      <div style="font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--ghost);letter-spacing:1px;margin-bottom:6px;">HOW ARE YOU SHOWING UP TODAY?</div>
+      <div class="r-row" id="energyRow"></div>
+    </div>
+  </div>
+  <div class="j-block">
+    <div class="j-head"><div class="j-title">TOP 3 PRIORITIES</div></div>
+    <div style="padding:10px 12px;">
+      <div style="font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--ghost);letter-spacing:1px;margin-bottom:6px;">WHAT MOVES THE NEEDLE TODAY?</div>
+      <input class="inp" id="p1" placeholder="1. Most critical action...">
+      <input class="inp" id="p2" placeholder="2. Second priority...">
+      <input class="inp" id="p3" placeholder="3. Third priority...">
+      <button class="btn" onclick="saveCheckin()">LOCK IN THE DAY +25 XP</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════ THE HUNT ════ -->
+<div class="sec" id="sec-hunt">
+  <div class="sh">Veldt Management · Project Direct</div>
+  <div class="wt" id="weekTrack"></div>
+  <!-- DM COUNTER — front and center -->
+  <div class="dmc">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+      <div>
+        <div style="font-family:'Share Tech Mono',monospace;font-size:8px;color:var(--pink2);letter-spacing:2px;margin-bottom:3px;">DMs SENT TODAY</div>
+        <div class="dmc-val" id="dmCount">0</div>
+      </div>
+      <div style="text-align:right;">
+        <div style="font-family:'Orbitron',monospace;font-size:12px;color:var(--mana2);" id="dmPct">0%</div>
+        <div style="font-family:'Share Tech Mono',monospace;font-size:8px;color:var(--ghost);">GOAL: 50</div>
+      </div>
+    </div>
+    <div class="dmc-track"><div class="dmc-fill" id="dmBar" style="width:0%"></div></div>
+    <div class="dmc-btns">
+      <button class="dmc-btn dmc-btn-pink" onclick="addDMs(1)">+1</button>
+      <button class="dmc-btn dmc-btn-gojo" onclick="addDMs(5)">+5</button>
+      <button class="dmc-btn dmc-btn-mana" onclick="addDMs(10)">+10</button>
+      <button class="dmc-btn dmc-btn-ghost" onclick="resetDMs()">RESET</button>
+    </div>
+  </div>
+  <!-- DM RESPONSE ENGINE — always visible, not collapsed -->
+  <div class="sh">DM Response Engine</div>
+  <div style="background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:12px;margin-bottom:10px;">
+    <div style="display:flex;gap:5px;margin-bottom:8px;">
+      <button class="cr-btn cr-india" id="dme-india" onclick="setDMCr('india')">INDIA</button>
+      <button class="cr-btn" id="dme-jada" onclick="setDMCr('jada')">JADA</button>
+    </div>
+    <input class="inp" id="dme-fan" placeholder="Fan name (optional)" style="margin-bottom:5px;">
+    <textarea class="ta" id="dme-msg" placeholder="Paste exactly what they said — be specific. 'ft?' 'how much' 'you real?' 'send something' — the system reads the full context..."></textarea>
+    <button class="btn" onclick="analyzeDM()" style="margin-bottom:8px;">⚡ READ INTENT → GET RESPONSE</button>
+    <div id="dme-out"></div>
+  </div>
+  <!-- HUNT QUESTS -->
+  <div id="g-hunt"></div>
+</div>
+
+<!-- ════ EMPIRE ════ -->
+<div class="sec" id="sec-empire">
+  <div class="sh">Veldt Management · Operator View</div>
+  <!-- AGENCY OVERVIEW -->
+  <div style="background:linear-gradient(135deg,rgba(112,0,255,.09),rgba(68,136,255,.04));border:1px solid var(--border2);border-radius:8px;padding:12px;margin-bottom:10px;position:relative;overflow:hidden;">
+    <div style="position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gojo),var(--mana),transparent);"></div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);">
+      <div style="background:var(--panel);padding:10px;text-align:center;"><div style="font-family:'Orbitron',monospace;font-size:22px;font-weight:900;color:var(--mana2);" id="emp-creators">2</div><div style="font-family:'Share Tech Mono',monospace;font-size:7px;color:var(--ghost);margin-top:2px;">CREATORS</div></div>
+      <div style="background:var(--panel);padding:10px;text-align:center;"><div style="font-family:'Orbitron',monospace;font-size:22px;font-weight:900;color:var(--green2);" id="emp-rev">$5,000</div><div style="font-family:'Share Tech Mono',monospace;font-size:7px;color:var(--ghost);margin-top:2px;">COMBINED REV</div></div>
+      <div style="background:var(--panel);padding:10px;text-align:center;"><div style="font-family:'Orbitron',monospace;font-size:22px;font-weight:900;color:var(--gold2);" id="emp-cut">$1,750</div><div style="font-family:'Share Tech Mono',monospace;font-size:7px;color:var(--ghost);margin-top:2px;">VELDT 35%</div></div>
+    </div>
+  </div>
+  <!-- CREATOR SELECTOR -->
+  <div class="cr-toggle">
+    <button class="cr-btn cr-india" id="emp-india" onclick="selectCr('india')">INDIA · @indianiorxo</button>
+    <button class="cr-btn" id="emp-jada" onclick="selectCr('jada')">JADA · DESTINY</button>
+  </div>
+  <div id="crPanel"></div>
+  <!-- CAPTION ENGINE -->
+  <div class="sh">Caption Engine</div>
+  <div style="background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:12px;margin-bottom:10px;">
+    <textarea class="ta" id="cap-desc" placeholder="Describe the content — 'mirror selfie', 'pool photo at sunset', 'teaser clip in red dress', 'face reveal'..."></textarea>
+    <div class="fr">
+      <select class="sel" id="cap-type" style="flex:1;margin-bottom:7px;font-size:12px;">
+        <option value="teaser">Teaser / Hook</option><option value="ppv">PPV Promo</option>
+        <option value="subscriber_drive">Sub Drive</option><option value="vault">Vault Promo</option>
+        <option value="vip">VIP Promo</option><option value="lifestyle">Lifestyle</option>
+        <option value="reactivation">Reactivation</option>
+      </select>
+      <select class="sel" id="cap-vibe" style="flex:1;margin-bottom:7px;font-size:12px;">
+        <option value="flirty">Flirty</option><option value="confident">Confident</option>
+        <option value="mysterious">Mysterious</option><option value="bold">Bold</option><option value="warm">Warm</option>
+      </select>
+    </div>
+    <div style="display:flex;gap:5px;margin-bottom:8px;">
+      <div id="cpX" onclick="toggleCP('X')" style="flex:1;padding:7px;background:rgba(232,232,255,.08);border:1px solid rgba(232,232,255,.25);border-radius:3px;text-align:center;cursor:pointer;font-family:'Orbitron',monospace;font-size:7px;color:#e8e8ff;letter-spacing:1px;">𝕏 X</div>
+      <div id="cpIG" onclick="toggleCP('IG')" style="flex:1;padding:7px;background:rgba(255,100,150,.08);border:1px solid rgba(255,100,150,.25);border-radius:3px;text-align:center;cursor:pointer;font-family:'Orbitron',monospace;font-size:7px;color:#ff88aa;letter-spacing:1px;">📸 IG</div>
+      <div id="cpOF" onclick="toggleCP('OF')" style="flex:1;padding:7px;background:rgba(0,170,255,.08);border:1px solid rgba(0,170,255,.25);border-radius:3px;text-align:center;cursor:pointer;font-family:'Orbitron',monospace;font-size:7px;color:#44aaff;letter-spacing:1px;">💙 OF</div>
+    </div>
+    <button class="btn" onclick="genCap()">✦ GENERATE CAPTIONS</button>
+    <div id="cap-out"></div>
+  </div>
+  <!-- CONTENT SCHEDULE -->
+  <div class="sh">Content Schedule</div>
+  <div style="background:var(--panel);border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-bottom:10px;">
+    <div style="padding:9px 12px;background:var(--panel2);border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;cursor:pointer;" onclick="toggleSec('schedBody')">
+      <div style="font-family:'Orbitron',monospace;font-size:8px;letter-spacing:2px;color:var(--gojo3);">+ ADD POST TO SCHEDULE</div>
+      <div style="font-family:'Share Tech Mono',monospace;font-size:8px;color:var(--ghost);">TAP</div>
+    </div>
+    <div id="schedBody" style="display:none;padding:12px;">
+      <div class="fr">
+        <select class="sel" id="sc-day" style="flex:1;margin-bottom:7px;font-size:12px;"><option>Mon</option><option>Tue</option><option>Wed</option><option>Thu</option><option>Fri</option><option>Sat</option><option>Sun</option></select>
+        <select class="sel" id="sc-plat" style="flex:1;margin-bottom:7px;font-size:12px;"><option>X</option><option>Instagram</option><option>OnlyFans</option></select>
+        <input class="inp" id="sc-time" placeholder="Time" style="flex:1;margin-bottom:7px;font-size:12px;">
+      </div>
+      <input class="inp" id="sc-who" placeholder="India / Jada">
+      <textarea class="ta" id="sc-content" style="min-height:55px;" placeholder="Content description..."></textarea>
+      <button class="btn" onclick="addSched()">ADD TO SCHEDULE +5 XP</button>
+    </div>
+    <div id="schedList" style="padding:0 12px 8px;"></div>
+  </div>
+</div>
+
+<!-- ════ BODY ════ -->
+<div class="sec" id="sec-body">
+  <div class="sh">Physical Ascension</div>
+  <div id="g-body"></div>
+</div>
+
+<!-- ════ MIND ════ -->
+<div class="sec" id="sec-mind">
+  <div class="sh">Mental Fortitude</div>
+  <div id="g-mind"></div>
+</div>
+
+<!-- ════ LEGACY ════ -->
+<div class="sec" id="sec-legacy">
+  <div class="sh">Fatherhood · Generational Wealth</div>
+  <div id="g-legacy"></div>
+  <div class="sh" style="margin-top:8px;">Freedom Milestones</div>
+  <div style="background:var(--panel);border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-bottom:10px;padding:0 12px;">
+    <div id="freedomList"></div>
+  </div>
+  <div class="sh">The Boys</div>
+  <div class="j-block">
+    <div class="j-head"><div class="j-title">LETTER TO AMOUR & SON</div><div class="j-tag" id="boysDate"></div></div>
+    <textarea class="j-area" id="jBoys" placeholder="What are you building for them today? What do you want them to know?"></textarea>
+    <div class="j-foot"><div class="j-prompt">Amour is watching. Build accordingly. — Law IX</div><button class="j-save" onclick="saveField('jBoys','boysEntry')">SAVE ❤️</button></div>
+  </div>
+  <div class="sh">Retire Dad</div>
+  <div style="background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:14px;margin-bottom:10px;">
+    <div style="font-family:'Orbitron',monospace;font-size:28px;font-weight:900;color:var(--gold2);text-shadow:0 0 12px rgba(221,170,34,.4);" id="dadFund">$0</div>
+    <div style="font-family:'Share Tech Mono',monospace;font-size:8px;color:var(--ghost);margin-bottom:10px;">Saved toward dad's retirement</div>
+    <div class="fr">
+      <input class="inp" id="dad-add" type="number" placeholder="Add $" style="flex:1;margin-bottom:0;">
+      <button onclick="addDad()" style="padding:9px 14px;background:rgba(221,170,34,.12);border:1px solid var(--gold);border-radius:3px;color:var(--gold2);font-family:'Orbitron',monospace;font-size:8px;cursor:pointer;margin-left:6px;">ADD</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════ VAULT ════ -->
+<div class="sec" id="sec-vault">
+  <div class="sh">Financial System · 60/30/10</div>
+  <div class="vault-hero">
+    <div style="font-family:'Share Tech Mono',monospace;font-size:8px;color:var(--green2);letter-spacing:2px;margin-bottom:4px;">TOTAL LOGGED REVENUE</div>
+    <div class="vault-total" id="vaultTotal">$0</div>
+    <div style="font-family:'Share Tech Mono',monospace;font-size:8px;color:var(--ghost);">All time · Veldt Management</div>
+    <div class="split-grid">
+      <div class="split-box"><div class="split-pct" style="color:var(--green2);">60%</div><div class="split-lbl">OPERATING</div><div class="split-amt" id="s60">$0</div></div>
+      <div class="split-box"><div class="split-pct" style="color:var(--mana2);">30%</div><div class="split-lbl">SAVINGS</div><div class="split-amt" id="s30">$0</div></div>
+      <div class="split-box"><div class="split-pct" style="color:var(--gojo3);">10%</div><div class="split-lbl">GIVE</div><div class="split-amt" id="s10">$0</div></div>
+    </div>
+  </div>
+  <!-- LOG INCOME -->
+  <div style="background:var(--panel);border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-bottom:10px;">
+    <div style="padding:9px 12px;background:var(--panel2);border-bottom:1px solid var(--border);display:flex;justify-content:space-between;cursor:pointer;" onclick="toggleSec('incBody')">
+      <div style="font-family:'Orbitron',monospace;font-size:8px;letter-spacing:2px;color:var(--green2);">+ LOG INCOME</div>
+      <div style="font-family:'Share Tech Mono',monospace;font-size:8px;color:var(--ghost);">TAP</div>
+    </div>
+    <div id="incBody" style="display:none;padding:12px;">
+      <div class="fr">
+        <input class="inp" id="inc-src" placeholder="Source (India / Jada / LUMIÈRE)" style="flex:2;margin-bottom:7px;">
+        <input class="inp" id="inc-amt" type="number" placeholder="$" style="flex:1;margin-bottom:7px;">
+      </div>
+      <input class="inp" id="inc-note" placeholder="Note (optional)">
+      <button class="btn btn-green" onclick="logInc()">LOG + APPLY 60/30/10</button>
+    </div>
+  </div>
+  <div style="background:var(--panel);border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-bottom:10px;padding:0 12px;">
+    <div id="incLog" style="padding-bottom:4px;"></div>
+  </div>
+  <!-- IVY FUND -->
+  <div class="sh">🌿 Ivy Green Fund</div>
+  <div style="background:var(--panel);border:1px solid rgba(0,204,102,.2);border-radius:8px;padding:12px;margin-bottom:10px;">
+    <div style="font-family:'Orbitron',monospace;font-size:10px;letter-spacing:2px;color:var(--green2);margin-bottom:5px;">HACKENSACK NJ · $4,000 GOAL</div>
+    <div class="ivy-track" style="margin-bottom:5px;"><div class="ivy-fill" id="ivyFill2" style="width:0%"></div></div>
+    <div style="display:flex;justify-content:space-between;font-family:'Share Tech Mono',monospace;font-size:8px;margin-bottom:10px;"><span style="color:var(--green2);">$<span id="ivySaved2">0</span> saved</span><span id="ivyPct2" style="color:var(--ghost);">0%</span></div>
+    <div class="fr">
+      <input class="inp" id="ivy-add" type="number" placeholder="Add to fund $" style="flex:1;margin-bottom:0;">
+      <button onclick="addIvy()" style="padding:9px 14px;background:rgba(0,204,102,.12);border:1px solid var(--green);border-radius:3px;color:var(--green2);font-family:'Orbitron',monospace;font-size:8px;cursor:pointer;margin-left:6px;">ADD</button>
+    </div>
+  </div>
+  <!-- MILESTONES -->
+  <div class="sh">Revenue Milestones</div>
+  <div style="background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:0 12px;margin-bottom:10px;"><div id="msList"></div></div>
+  <!-- INVOICE -->
+  <div class="sh">Invoice Generator</div>
+  <div style="background:var(--panel);border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-bottom:10px;">
+    <div style="padding:9px 12px;background:var(--panel2);border-bottom:1px solid var(--border);display:flex;justify-content:space-between;cursor:pointer;" onclick="toggleSec('invBody')">
+      <div style="font-family:'Orbitron',monospace;font-size:8px;letter-spacing:2px;color:var(--gojo3);">GENERATE INVOICE</div>
+      <div style="font-family:'Share Tech Mono',monospace;font-size:8px;color:var(--ghost);">TAP</div>
+    </div>
+    <div id="invBody" style="display:none;padding:12px;">
+      <input class="inp" id="inv-to" placeholder="Invoice to (Creator name)">
+      <div class="fr">
+        <input class="inp" id="inv-month" placeholder="Month" style="flex:2;margin-bottom:7px;">
+        <input class="inp" id="inv-amt" type="number" placeholder="Total $" style="flex:1;margin-bottom:7px;">
+      </div>
+      <button class="btn" onclick="genInv()">GENERATE</button>
+      <div id="invOut"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ THE CODE ════ -->
+<div class="sec" id="sec-code">
+  <div class="sh">The 10 Laws · King Tate</div>
+  <div style="background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:0 12px;margin-bottom:10px;"><div id="lawsList"></div></div>
+  <div class="sh">The Code · Project Direct</div>
+  <div style="background:var(--panel);border:1px solid var(--border2);border-radius:8px;padding:14px;margin-bottom:10px;">
+    <div style="font-size:12px;color:var(--dim);line-height:2.2;">
+      <div>✦ Payment before content. Always.</div>
+      <div>✦ No free content. Ever.</div>
+      <div>✦ Qualify fast — 3 seconds per lead.</div>
+      <div>✦ Always leave a door open.</div>
+      <div>✦ Upsell every buyer.</div>
+      <div>✦ Track every client.</div>
+      <div>✦ Direct only — no platform cut.</div>
+      <div>✦ Post before you pitch.</div>
+      <div>✦ Three posts daily minimum.</div>
+      <div>✦ Sunday is content and strategy day.</div>
+    </div>
+  </div>
+  <div id="g-code"></div>
+</div>
+
+<!-- ════ JOURNAL ════ -->
+<div class="sec" id="sec-journal">
+  <div class="sh">Daily Record</div>
+  <div class="j-block">
+    <div class="j-head"><div class="j-title">JOURNAL</div><div class="j-tag" id="jDate"></div></div>
+    <textarea class="j-area" id="jMain" placeholder="What happened today? What did you learn? What are you feeling?"></textarea>
+    <div class="j-foot"><div class="j-prompt" id="jPrompt">Loading prompt...</div><button class="j-save" onclick="saveField('jMain','mainEntry')">ENGRAVE</button></div>
+  </div>
+  <div class="j-block">
+    <div class="j-head"><div class="j-title">GRATITUDE</div></div>
+    <textarea class="j-area" id="jGrat" style="min-height:55px;" placeholder="3 things I'm genuinely grateful for today..."></textarea>
+    <div class="j-foot"><div class="j-prompt">Sovereignty begins with abundance awareness.</div><button class="j-save" onclick="saveField('jGrat','gratEntry')">SAVE</button></div>
+  </div>
+  <div class="j-block">
+    <div class="j-head"><div class="j-title">TODAY'S WINS</div></div>
+    <textarea class="j-area" id="jWins" style="min-height:55px;" placeholder="What did I actually accomplish today?"></textarea>
+    <div class="j-foot"><div class="j-prompt">Evidence you're building. Collect it.</div><button class="j-save" onclick="saveField('jWins','winsEntry')">SAVE</button></div>
+  </div>
+  <div class="sh">Shadow Self Log</div>
+  <div class="j-block">
+    <div class="j-head"><div class="j-title">WHERE THE SHADOW SHOWED UP</div></div>
+    <textarea class="j-area" id="jShadow" style="min-height:60px;" placeholder="Where did you fall short? Be honest. No one sees this. Name it and it loses power."></textarea>
+    <div class="j-foot"><div class="j-prompt">Name it. Own it. Transform it.</div><button class="j-save" onclick="saveShadow()">LOG SHADOW</button></div>
+  </div>
+  <div id="shadowLog"></div>
+</div>
+
+<!-- ════ SOVEREIGN ════ -->
+<div class="sec" id="sec-sovereign">
+  <div class="sh">Sovereign Identity</div>
+  <div class="j-block" style="margin-bottom:8px;">
+    <div class="j-head"><div class="j-title">DAILY RATING</div><div class="j-tag">HOW DID TODAY GO?</div></div>
+    <div style="padding:10px 12px 12px;"><div class="r-row" id="dailyRatingRow"></div></div>
+  </div>
+  <div class="j-block" style="margin-bottom:8px;">
+    <div class="j-head"><div class="j-title">WEEKLY SELF-ASSESSMENT</div><div class="j-tag">1-10 PER DOMAIN</div></div>
+    <div style="padding:10px 12px;" id="weeklyAssess"></div>
+    <div class="j-foot"><div class="j-prompt">Honest accounting. No inflation.</div><button class="j-save" onclick="saveWeekly()">SAVE +30 XP</button></div>
+  </div>
+  <div class="sh">Sovereign Affirmations</div>
+  <div id="affList"></div>
+  <div class="sh">Sovereign Prompts</div>
+  <div style="background:var(--panel);border:1px solid var(--border);border-radius:6px;padding:13px;margin-bottom:8px;">
+    <div style="font-family:'Orbitron',monospace;font-size:9px;color:var(--mana2);letter-spacing:1px;margin-bottom:6px;line-height:1.5;" id="todayPrompt">Loading...</div>
+    <textarea class="ta" id="promptResp" placeholder="Your answer..."></textarea>
+    <div class="fr">
+      <button class="btn" onclick="savePrompt()" style="flex:2;margin-bottom:0;">SAVE RESPONSE +10 XP</button>
+      <button onclick="nextPrompt()" style="flex:1;padding:9px;background:transparent;border:1px solid var(--border);border-radius:4px;color:var(--ghost);font-family:'Orbitron',monospace;font-size:8px;cursor:pointer;margin-left:6px;">NEW</button>
+    </div>
+  </div>
+</div>
+```
+
+  </div><!-- end sa -->
+
+  <div class="bnav">
+    <div class="bnav-inner">
+      <button class="bnb active" onclick="showTab('brief',this)"><span class="bnic">🌅</span><span class="bnl">Brief</span></button>
+      <button class="bnb" onclick="showTab('hunt',this)"><span class="bnic">⚔️</span><span class="bnl">Hunt</span></button>
+      <button class="bnb" onclick="showTab('empire',this)"><span class="bnic">👑</span><span class="bnl">Empire</span></button>
+      <button class="bnb" onclick="showTab('body',this)"><span class="bnic">🔥</span><span class="bnl">Body</span></button>
+      <button class="bnb" onclick="showTab('mind',this)"><span class="bnic">🧠</span><span class="bnl">Mind</span></button>
+      <button class="bnb" onclick="showTab('legacy',this)"><span class="bnic">🌿</span><span class="bnl">Legacy</span></button>
+      <button class="bnb" onclick="showTab('vault',this)"><span class="bnic">💰</span><span class="bnl">Vault</span></button>
+      <button class="bnb" onclick="showTab('sovereign',this)"><span class="bnic">👁</span><span class="bnl">Sovereign</span></button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════
+// CONSTANTS
+// ══════════════════════════════════════════════
+const XPL=200;
+const RANKS=[{m:0,l:'E-RANK'},{m:5,l:'D-RANK'},{m:10,l:'C-RANK'},{m:15,l:'B-RANK'},{m:20,l:'A-RANK'},{m:30,l:'S-RANK'},{m:50,l:'NATIONAL LEVEL'},{m:100,l:'SHADOW MONARCH'}];
+const LVL_MSGS=['The system has recognized your growth.','You are no longer who you were yesterday.','Your sons will inherit this standard.','The gap between you and ordinary is widening.','Sovereign. This is what it looks like.','The shadow grows stronger. Keep going.','Your father will know his son did something real.','Ivy Green is closer than it has ever been.','Jason. Brooklyn. Jada. They believed. Prove them right.'];
+const BOYS_PROMPTS=['Amour will ask you one day: what did you do when it was hard? What will you tell him?','Your youngest son is watching you right now. What is he seeing?','The version of you your sons will brag about — what does he do today?','Everything you build is going to them. Does today reflect that?','They can\'t speak for themselves yet. You speak for them through your actions.','One day they\'ll be men. What are you teaching them right now?','You said your sons come first. Law II. Is that true today?'];
+const AWK_QUOTES=['Arise. The shadow monarch does not sleep in.','The boys are watching. Build worthy of their eyes.','Today\'s discipline is tomorrow\'s freedom.','Your father\'s retirement is funded by your consistency.','Law X: Show up especially when it\'s hard.','The impossible is what people called it before you did it.','$2,000 is where you start. Not where you stay.','Jin Woo didn\'t ask for the system. He used it. So do you.'];
+const JOURNAL_PROMPTS=['What would the Shadow Monarch version of you do today that you\'re avoiding?','If Amour could see every decision you made this week — what would he think?','What is the one thing you keep postponing that would change everything?','Where is the shadow winning right now? Name it specifically.','Describe the day you move into Ivy Green. Every detail. Make it real.','You are INTJ. You see the system. What\'s broken in yours right now?','What does financial freedom feel like on a Tuesday morning? Describe it.','What is the gap between who you are today and who you need to be?','If you could send your sons a letter from this exact moment — what would it say?','You said your biggest weakness is discipline. What would today look like if you had it fully?','What are you tolerating right now that you should not be?','The version of you in 3 years is watching. What does he think of today?'];
+const AFFIRMATIONS=['I am King Tate. I build empires for my sons and nothing will stop me.','I am the system. Discipline is my superpower and I use it every single day.','Every dollar I earn moves my family closer to freedom. I earn more today.','I show up especially when it\'s hard. That is the only separator.','My sons will never wonder if their father tried. He showed up every day.','I am generational, not just personal. The Tate name means something.','The impossible is temporary. My will is permanent. I do not quit.','I protect my peace. Drama is a luxury I cannot afford. I remove it.','I am cash flow first. I build first. I execute first. I am sovereign.','My father\'s retirement is being funded by my discipline today.','I am A-Rank and climbing. The Shadow Monarch is not a question of if — only when.','Freedom is not given. It is built. I am building it every single day.'];
+const LAWS=[
+  {n:'I',t:'No excuses. Ever.',s:'Excuses are the language of those who stay broke and forgotten.'},
+  {n:'II',t:'My sons come first.',s:'Every major decision passes through this filter. Non-negotiable.'},
+  {n:'III',t:'Build before you consume.',s:'No entertainment until the work is done. Earn your rest.'},
+  {n:'IV',t:'Control the reaction.',s:'You cannot control what happens. You control everything that follows.'},
+  {n:'V',t:'Cash flow before everything.',s:'No logos. No branding. No infrastructure. Until money is moving.'},
+  {n:'VI',t:'Protect the peace.',s:'Drama is a luxury you cannot afford. Remove it ruthlessly.'},
+  {n:'VII',t:'A man who reads leads.',s:'30 minutes of learning daily separates you from 95% of people.'},
+  {n:'VIII',t:'The body is the weapon.',s:'Weak body → weak mind → weak results. Non-negotiable.'},
+  {n:'IX',t:'Generational, not just personal.',s:'You are not building for yourself alone. Amour is watching.'},
+  {n:'X',t:'Show up especially when it\'s hard.',s:'That is the only separator between the sovereign and everyone else.'},
+];
+const FREEDOM_ITEMS=[
+  {t:'Move into Ivy Green, Hackensack NJ',i:'🌿'},
+  {t:'File Veldt LLC — njportal.com — $125',i:'📋'},
+  {t:'Open Veldt business bank account',i:'🏦'},
+  {t:'NJ Legal Services — custody filing completed',i:'⚖️'},
+  {t:'Third creator signed to Veldt',i:'👤'},
+  {t:'First $10K month',i:'🚀'},
+  {t:'Clear personal debt completely',i:'💸'},
+  {t:'First international trip with the boys',i:'✈️'},
+  {t:'Dad retirement fund — first contribution',i:'❤️'},
+  {t:'$100K saved or invested',i:'💎'},
+];
+const MILESTONES=[
+  {l:'First $1K month',t:1000,i:'⚡'},
+  {l:'Ivy Green deposit saved',t:4000,i:'🌿'},
+  {l:'First $5K month',t:5000,i:'🔥'},
+  {l:'First $10K month',t:10000,i:'⚔️'},
+  {l:'First $15K month — Freedom begins',t:15000,i:'🦅'},
+  {l:'First $20K month',t:20000,i:'👑'},
+  {l:'Retire Dad',t:100000,i:'❤️'},
+  {l:'$200K+ year — The Vision realized',t:200000,i:'🌍'},
+];
+const WEEKLY_DOMAINS=['Veldt Operations','Outreach & DMs','Content Quality','Body & Health','Mental Clarity','Fatherhood — The Boys','Financial Discipline','Sovereign Mindset'];
+
+// ── QUESTS ──────────────────────────────────────────
+const QUESTS={
+  hunt:[
+    {id:'h1',label:'⚔️ REVENUE OPS',xp:80,quests:[
+      {id:'hv1',name:'Post content for India — 1 piece on X or IG before 1PM',xp:20,tags:['hunt']},
+      {id:'hv2',name:'Post content for Jada — 1 piece on X or IG before 1PM',xp:20,tags:['hunt']},
+      {id:'hv3',name:'Check analytics on both accounts — 10 min, take 1 note',xp:20,tags:['hunt']},
+      {id:'hv4',name:'1 hour locked-in operator work — timer running, zero interruption',xp:20,tags:['hunt']},
+    ]},
+    {id:'h2',label:'📨 OUTREACH MACHINE',xp:60,quests:[
+      {id:'ho1',name:'Send 10 DMs before noon — cold outreach or warm follow-up',xp:15,tags:['hunt']},
+      {id:'ho2',name:'Send 10 DMs between noon and 5PM — stay consistent',xp:15,tags:['hunt']},
+      {id:'ho3',name:'Send 10 DMs after 7PM — fans are most active now',xp:15,tags:['hunt']},
+      {id:'ho4',name:'Follow up on every warm lead from the last 48 hours',xp:15,tags:['hunt']},
+    ]},
+    {id:'h3',label:'📈 GROWTH ENGINE',xp:50,quests:[
+      {id:'hg1',name:'Caption or content strategy session for this week — 20 min',xp:15,tags:['hunt']},
+      {id:'hg2',name:'Study 1 successful creator in your niche — what are they doing?',xp:15,tags:['hunt']},
+      {id:'hg3',name:'Log all income received today in VAULT tab',xp:10,tags:['hunt','vault']},
+      {id:'hg4',name:'Update lead status — new leads, conversions, cold removals',xp:10,tags:['hunt']},
+    ]},
+    {id:'h4',label:'🏗️ OPERATOR STANDARDS',xp:40,quests:[
+      {id:'hs1',name:'Phone face-down during every deep work block today — Law III',xp:10,tags:['hunt','code']},
+      {id:'hs2',name:'Plan tomorrow\'s top 3 moves tonight before sleep',xp:10,tags:['hunt']},
+      {id:'hs3',name:'Reply to all business DMs within 2 hours — no exceptions',xp:10,tags:['hunt']},
+      {id:'hs4',name:'No excuses today — if it was scheduled, it happened',xp:10,tags:['hunt','code']},
+    ]},
+  ],
+  body:[
+    {id:'b1',label:'💪 TRAINING',xp:60,quests:[
+      {id:'bt1',name:'Physical training completed — any form, any duration. Done is done.',xp:25,tags:['body']},
+      {id:'bt2',name:'Stretch or mobility — 10 min minimum. The body is the weapon.',xp:10,tags:['body']},
+      {id:'bt3',name:'Walk outside — 20 min minimum. Sunlight. Fresh air. Reset.',xp:10,tags:['body']},
+      {id:'bt4',name:'Zero junk food today — fuel the weapon properly',xp:15,tags:['body','code']},
+    ]},
+    {id:'b2',label:'⚡ FUEL & RECOVERY',xp:40,quests:[
+      {id:'bf1',name:'3 real meals — not just snacking. Eat like someone who performs.',xp:10,tags:['body']},
+      {id:'bf2',name:'8+ glasses of water today — minimum, not optional',xp:10,tags:['body']},
+      {id:'bf3',name:'In bed by midnight — sleep is recovery and recovery is performance',xp:10,tags:['body']},
+      {id:'bf4',name:'No alcohol today',xp:10,tags:['body','code']},
+    ]},
+    {id:'b3',label:'🌅 DAILY RITUAL',xp:30,quests:[
+      {id:'br1',name:'Water before phone — Law VIII begins before you open your eyes',xp:10,tags:['body','code']},
+      {id:'br2',name:'Shower — start clean. You\'re the man your sons look up to.',xp:5,tags:['body']},
+      {id:'br3',name:'Groomed — look exactly like who you\'re becoming',xp:10,tags:['body']},
+      {id:'br4',name:'Intentional outfit — dressed with purpose, not by default',xp:5,tags:['body']},
+    ]},
+  ],
+  mind:[
+    {id:'m1',label:'🧠 CLARITY SYSTEM',xp:50,quests:[
+      {id:'mc1',name:'5 min morning intention — set the day before the day sets you',xp:10,tags:['mind','code']},
+      {id:'mc2',name:'Zero doom-scrolling before noon — protect the most important hours',xp:15,tags:['mind','code']},
+      {id:'mc3',name:'1 hour zero-distraction deep thinking — timer running',xp:15,tags:['mind']},
+      {id:'mc4',name:'Journal entry completed today — honest, not performative',xp:10,tags:['mind']},
+    ]},
+    {id:'m2',label:'📚 KNOWLEDGE',xp:40,quests:[
+      {id:'mk1',name:'Read or listen to something valuable — 20 min minimum',xp:15,tags:['mind']},
+      {id:'mk2',name:'Learned 1 specific thing about business, money, or strategy today',xp:15,tags:['mind','hunt']},
+      {id:'mk3',name:'Studied 1 high performer or successful person — took notes',xp:10,tags:['mind']},
+    ]},
+    {id:'m3',label:'🛡️ MENTAL PROTECTION',xp:40,quests:[
+      {id:'mp1',name:'Zero victim mindset moments — no blame, no excuses, just solve',xp:15,tags:['mind','code']},
+      {id:'mp2',name:'Responded to stress with control, not reaction — Law IV',xp:15,tags:['mind','code']},
+      {id:'mp3',name:'Protected my energy — removed or avoided what drains me',xp:10,tags:['mind','code']},
+    ]},
+    {id:'m4',label:'🌙 EVENING RITUAL',xp:30,quests:[
+      {id:'mr1',name:'Named 3 things I\'m genuinely grateful for tonight',xp:10,tags:['mind']},
+      {id:'mr2',name:'Reviewed what I actually accomplished — not just what I tried',xp:10,tags:['mind']},
+      {id:'mr3',name:'Phone down 30 min before sleep — real wind down',xp:10,tags:['mind','code']},
+    ]},
+  ],
+  legacy:[
+    {id:'l1',label:'👑 FATHERHOOD — DAILY',xp:70,quests:[
+      {id:'lf1',name:'Present 1-on-1 time with Amour — 15+ min, phone away, fully there',xp:20,tags:['legacy']},
+      {id:'lf2',name:'Present 1-on-1 time with youngest son — 15+ min, fully there',xp:20,tags:['legacy']},
+      {id:'lf3',name:'Read or told a story to the boys tonight',xp:10,tags:['legacy']},
+      {id:'lf4',name:'Spoke with intention and positivity to my sons today',xp:10,tags:['legacy']},
+      {id:'lf5',name:'Zero raised voice around my children today — always',xp:10,tags:['legacy','code']},
+    ]},
+    {id:'l2',label:'🏠 HOME BASE',xp:40,quests:[
+      {id:'lh1',name:'Kids bathed and clean today',xp:10,tags:['legacy']},
+      {id:'lh2',name:'Kids fed proper real meals today',xp:10,tags:['legacy']},
+      {id:'lh3',name:'Living space organized and clean — your environment is your mind',xp:10,tags:['legacy']},
+      {id:'lh4',name:'Kids bedtime routine completed — present for it',xp:10,tags:['legacy']},
+    ]},
+    {id:'l3',label:'💎 GENERATIONAL WEALTH',xp:50,quests:[
+      {id:'lw1',name:'Added to Ivy Green fund today — any amount, no amount too small',xp:20,tags:['legacy','vault']},
+      {id:'lw2',name:'Made a decision today my sons will be proud of in 20 years',xp:15,tags:['legacy','code']},
+      {id:'lw3',name:'One concrete action toward freedom — legal, financial, or housing',xp:15,tags:['legacy','vault']},
+    ]},
+    {id:'l4',label:'⚖️ LEGAL PROTECTION',xp:60,quests:[
+      {id:'ll1',name:'NJ Legal Services — custody filing for Amour & son — NON-NEGOTIABLE',xp:60,tags:['legacy','critical']},
+    ]},
+  ],
+  vault:[
+    {id:'vq1',label:'💰 FINANCIAL DISCIPLINE',xp:50,quests:[
+      {id:'vd1',name:'Tracked every dollar in and out today — full transparency',xp:15,tags:['vault']},
+      {id:'vd2',name:'Added to Ivy Green apartment fund — any amount',xp:15,tags:['vault','legacy']},
+      {id:'vd3',name:'Zero unnecessary spending today — every dollar has a mission',xp:10,tags:['vault','code']},
+      {id:'vd4',name:'5 min financial position review — know your exact numbers',xp:10,tags:['vault']},
+    ]},
+  ],
+  code:[
+    {id:'cc1',label:'⚔️ THE CODE — DAILY CHECK',xp:60,quests:[
+      {id:'cod1',name:'I made zero excuses today — Law I honored',xp:10,tags:['code']},
+      {id:'cod2',name:'I showed up fully for my sons today — Law II honored',xp:10,tags:['code','legacy']},
+      {id:'cod3',name:'I controlled my emotions under pressure today — Law IV',xp:10,tags:['code','mind']},
+      {id:'cod4',name:'I acted like the man I am becoming — no exceptions',xp:10,tags:['code']},
+      {id:'cod5',name:'I protected my peace and removed drama — Law VI',xp:10,tags:['code','mind']},
+      {id:'cod6',name:'I built something today — no matter how small — Law X',xp:10,tags:['code','hunt']},
+    ]},
+  ],
+};
+
+// ── DM INTENTS ──────────────────────────────────────
+const INTENTS=[
+  {id:'new',label:'NEW FOLLOWER',color:'#00ff88',
+    detect:m=>m.length<25||/(^hey|^hi |^hello|followed|who are you|what do you)/.test(m),
+    responses:()=>[
+      {l:'OPENER A — QUALIFY',t:'heyyy 😏 just saw you followed… real question, what are you actually looking for? content, attention, or something more specific? 💕'},
+      {l:'OPENER B — BOLD',t:'okay I see you 😏 you been watching heavy… tell me what you\'re actually here for and let\'s skip the small talk 💕'},
+      {l:'OPENER C — SCARCITY',t:'heyyy 😏 glad you followed — quick question before I close my DMs this week: content or private session? Booking is limited 💕'},
+    ]},
+  {id:'ft',label:'ASKING FOR FT / VIDEO CALL',color:'#d480ff',
+    detect:m=>/(^ft$|^ft\?|face\s?time|video call|hop on|call me|let'?s call)/.test(m),
+    responses:()=>[
+      {l:'PRICE ANCHOR — REDIRECT',t:'Okay so I do private FaceTime sessions 😏 30 min starts at $200 — I only take 3 a week so it stays exclusive\n\n$100 deposit holds your slot. You serious about it? 💕'},
+      {l:'REDIRECT TO CONTENT',t:'Mmm you tryna see me live? 😏 I do video sessions but that\'s premium — not free\n\nStart with a custom video for $40 and you\'ll see exactly why people want more 💕'},
+    ]},
+  {id:'menu',label:'WANTS MENU / PRICING',color:'#ff8844',
+    detect:m=>/(price|how much|menu|what (do )?you (got|have)|options|cost|rates|what can i get)/.test(m),
+    responses:()=>[
+      {l:'FULL MENU',t:'here\'s what I got for you 😏\n\n🤳🏾 Photo Set — $20\n🎥 Video Tape — $40\n🎁 Bundle — $75\n🔐 Vault Lifetime — $150\n💦 VIP Monthly — $500\n\nCashApp or Apple Pay — what are you feeling? 🖤'},
+      {l:'TEASE FIRST',t:'Mmm I like that energy 😏 I got exclusive content, custom videos, and private sessions — the good stuff isn\'t on my page, it\'s only for people who actually ask\n\nWhat exactly are you trying to get into? 💕'},
+    ]},
+  {id:'wants_more',label:'WANTS MORE / SEE MORE',color:'#ffaa44',
+    detect:m=>/(more|see more|show me|send (me )?something|what else|got more|anything else)/.test(m),
+    responses:()=>[
+      {l:'QUALIFY + PITCH',t:'real question before I send anything — you looking for content or a custom session? Tell me exactly what you want and I\'ll tell you what I got 😏 💕'},
+      {l:'DIRECT OFFER',t:'I got you 😏 custom photo set $20 or video $40 — tell me exactly what you want in it\n\nCashApp or Apple Pay 🖤'},
+    ]},
+  {id:'custom',label:'WANTS CUSTOM CONTENT',color:'#ffcc44',
+    detect:m=>/(custom|my name|just for me|specific|personali[sz]ed|can you make|make me)/.test(m),
+    responses:()=>[
+      {l:'CUSTOM CLOSE',t:'Yeah I do customs 😈 tell me exactly what you want and I\'ll make it just for you\n\n$40 video or $20 photo set — which one? 💕'},
+      {l:'UPSELL TO VAULT',t:'I have a vault with everything already made — $150 lifetime access\n\nBut for something made specifically for you that\'s $40\n\nWhich one? 😏'},
+    ]},
+  {id:'ready',label:'READY / INTERESTED',color:'#ffcc44',
+    detect:m=>/(^yes$|^okay$|^sure$|^bet$|^facts$|i'?m down|let'?s (do it|go)|sounds good|cool)/.test(m),
+    responses:()=>[
+      {l:'DEPOSIT CLOSE',t:'Perfect 😏 send $100 deposit to CashApp or Apple Pay — put your name in the note\n\nOnce I get it I confirm your date and we\'re locked in 💕'},
+      {l:'URGENCY CLOSE',t:'okay last thing — I only have 2 slots left this week 😏 $100 deposit holds yours right now\n\nSend it and I\'ll confirm everything within the hour 💕'},
+    ]},
+  {id:'nomoney',label:'NO MONEY / BROKE',color:'#66aaff',
+    detect:m=>/(broke|no money|can'?t afford|too (much|expensive)|later|next week|when i get paid|payday)/.test(m),
+    responses:()=>[
+      {l:'FIND WHAT THEY HAVE',t:'No worries 😊 what do you have right now? I\'m flexible\n\nEven $20-40 gets you something really good 😈'},
+      {l:'LOW ENTRY',t:'I got you 😏 custom photo set for $20 — tell me exactly what you want\n\nMost start there and come back for more 😈 You want it?'},
+      {l:'HOLD SPACE',t:'No pressure at all 😊 when you\'re ready just message me and I\'ll sort you out 💕\n\nJust don\'t wait too long — my slots fill up'},
+    ]},
+  {id:'free',label:'WANTS FREE CONTENT',color:'#ff4466',
+    detect:m=>/(free|preview|sample|show me first|prove|is this real|sneak peek|first before)/.test(m),
+    responses:()=>[
+      {l:'NO FREE — REFRAME',t:'I totally get it 😏 but free previews aren\'t something I do — that\'s actually what keeps it exclusive\n\n$20 custom photo set and you\'ll see exactly what you\'re getting. After that you\'ll want the full thing 💕'},
+      {l:'VOICE NOTE OFFER',t:'Want me to send a quick voice note saying your name so you know I\'m real? 😏\n\nOnce you see that the $20 won\'t feel like a risk at all 💕'},
+    ]},
+  {id:'ghost',label:'GHOSTED / COLD',color:'#886688',
+    detect:m=>/^(\.\.\.|\.|\?|hey+|u there|you there|still there|been a while|long time|remember me)$/.test(m.trim())||m.trim().length<5,
+    responses:()=>[
+      {l:'SOFT NUDGE',t:'Still thinking about it? 😏 No pressure but my slots fill fast this week\n\nLet me know what you\'re looking for 💕'},
+      {l:'DAY 3 FINAL',t:'Last message from me about this… if you want to book send the deposit. If not, I\'m good either way 💕'},
+      {l:'REACTIVATION',t:'heyyy stranger 😏 been a minute — dropped new content I think you\'d really be into\n\nYou still around? 💕'},
+    ]},
+  {id:'deposit_hesitation',label:'DEPOSIT HESITATION',color:'#ff8866',
+    detect:m=>/(deposit|trust|scam|legit|how do i know|guarantee|what if (you|i)|proof|real talk)/.test(m),
+    responses:()=>[
+      {l:'BUILD TRUST FIRST',t:'Totally get it 😊 the deposit is just how I hold time — I get ghosted a lot so I had to get serious\n\nIf you\'re not comfortable yet — $20 photo set, you get it right away, no waiting. See I\'m real before committing more 💕'},
+      {l:'VOICE NOTE',t:'Want me to send a voice note so you know I\'m real? 😏 Honestly smart to check\n\nOnce you know it\'s me for real the deposit won\'t feel like a risk 💕'},
+    ]},
+  {id:'explicit',label:'DIRECT / EXPLICIT',color:'#ff2878',
+    detect:m=>/(naked|nudes|sex|wanna fuck|body|want you|need you|so (sexy|hot|fine|beautiful)|gorgeous)/.test(m),
+    responses:()=>[
+      {l:'QUALIFY + REDIRECT',t:'Mmm okay I see you 😈\n\nBe specific with me — you looking for content or a private session? Tell me exactly what you want 😏'},
+      {l:'TEASE + PRICE',t:'Aww you miss me? 😏 okay okay I see you\n\n$40 custom video — tell me what you want in it and I\'ll make it just for you. CashApp or Apple Pay. You want it? 💕'},
+    ]},
+];
+
+// ── CAPTION BANK ──────────────────────────────────
+const CAPS={
+  X:{teaser:{flirty:['the things I do when no one\'s watching 👀\n\nfull set — link in bio 🖤','couldn\'t stop staring at myself after this one 😏\n\ncome see why — link in bio','not my fault you can\'t look away 😏\n\nlink in bio','some days you just feel dangerous 😏\n\nlink in bio','this one\'s too good to leave here 😈\n\nlink in bio'],confident:['yeah I woke up like this 😏\n\nlink in bio','I know what I\'ve got. do you? 😈\n\nlink in bio','no filter needed 😈\n\nlink in bio'],mysterious:['some things aren\'t for everyone 🖤\n\nlink in bio','I don\'t show everyone this side of me 😏\n\nlink in bio'],bold:['I\'ll let the picture speak 😈\n\nlink in bio','yeah. 😈\n\nlink in bio'],warm:['felt cute, didn\'t delete it 💕\n\nlink in bio'],luxury:['quality over quantity. always. 🖤\n\nlink in bio']},ppv:{flirty:['PPV just dropped 💦\n\nlink in bio'],confident:['new PPV. you already know. 😈\n\nlink in bio'],bold:['this PPV is not for the faint hearted 😈\n\nlink in bio'],mysterious:['something new for the ones who know 🖤\n\nlink in bio'],warm:['made this one for y\'all 💕\n\nlink in bio'],luxury:['exclusive drop. one chance. 🖤\n\nlink in bio']},subscriber_drive:{flirty:['still watching from outside? 😏 come inside — link in bio'],confident:['subscribe or keep scrolling. 😏\n\nlink in bio'],bold:['stop watching. start subscribing. 😈\n\nlink in bio'],warm:['you keep coming back. you already know. 💕\n\nlink in bio'],mysterious:['some things only for insiders 🖤\n\nlink in bio'],luxury:['exclusive. private. worth every penny. link in bio']},vault:{flirty:['vault access is the best decision today 😏\n\n$150 lifetime — link in bio'],confident:['$150. lifetime. everything. link in bio 😈'],bold:['all of it. one price. forever. 😈\n\n$150 — link in bio'],mysterious:['vault has things I don\'t post anywhere else 🖤\n\n$150 — link in bio'],warm:['vault open for the ones who are really here 💕\n\n$150 — link in bio'],luxury:['once you\'re in the vault you never leave. $150 — link in bio']},vip:{flirty:['VIP is where the real fun happens 😏\n\n$500/month — link in bio'],confident:['$500/month. full access. link in bio 😈'],bold:['VIP gets everything first. $500/month 😈\n\nlink in bio'],warm:['my VIP people actually get me 💕\n\n$500/month — link in bio'],mysterious:['VIP is different 🖤\n\n$500/month — link in bio'],luxury:['VIP. because some deserve the best. $500/month 🖤\n\nlink in bio']},reactivation:{flirty:['you\'ve been quiet but I see you 😏\n\ncome back — link in bio'],confident:['still here. still worth it. link in bio 😈'],warm:['missed me? 💕 new stuff dropped — link in bio'],mysterious:['worth coming back for 🖤\n\nlink in bio'],bold:['you left. I kept going. come back. 😈\n\nlink in bio'],luxury:['quality never stopped. link in bio 🖤']},lifestyle:{flirty:['just living 😏\n\nlink in bio'],warm:['this is me when I\'m not performing 💕\n\nlink in bio'],confident:['built this life on purpose 😈\n\nlink in bio'],mysterious:['you only see what I show you 🖤\n\nlink in bio'],luxury:['the life I built 🖤\n\nlink in bio'],bold:['no filter. link in bio 😈']}},
+  IG:{teaser:{flirty:['felt like sharing something good today 😏\n\nlink in bio 💕','almost didn\'t post this 👀\n\nlink in bio 😈','some days you feel yourself extra 😏\n\nlink in bio 💕'],confident:['know your worth and then post it 😈\n\nlink in bio'],mysterious:['there\'s a version you can\'t see here 🖤\n\nlink in bio'],warm:['felt like myself today 💕\n\nlink in bio'],bold:['tasteful here. real version — link in bio 😈'],luxury:['everything intentional 🖤\n\nlink in bio']},ppv:{flirty:['new drop for subscribers 😏\n\nlink in bio 💕'],confident:['new PPV. link in bio 😈'],bold:['you won\'t find this elsewhere 😈\n\nlink in bio'],mysterious:['something new waiting 🖤\n\nlink in bio'],warm:['made this for y\'all 💕\n\nlink in bio'],luxury:['exclusive drop 🖤\n\nlink in bio']},subscriber_drive:{flirty:['keep watching? might as well subscribe 😏\n\nlink in bio 💕'],confident:['free version is the preview 😈\n\nlink in bio'],bold:['subscribe or keep missing out 😈\n\nlink in bio'],warm:['for everyone who shows up — link in bio 💕'],mysterious:['what\'s behind the link isn\'t what you\'d expect 🖤\n\nlink in bio'],luxury:['premium content. link in bio 🖤']},vault:{flirty:['lifetime vault $150 😏\n\nlink in bio'],confident:['$150 for everything. link in bio 😈'],bold:['vault = everything. $150. link in bio 😈'],warm:['vault open 💕 $150 — link in bio'],mysterious:['vault exists for a reason 🖤\n\n$150 — link in bio'],luxury:['curated archive. $150 🖤\n\nlink in bio']},vip:{flirty:['VIP monthly 😏\n\n$500/month — link in bio'],confident:['$500/month. full access. link in bio 😈'],bold:['VIP only. $500/month. link in bio 😈'],warm:['VIPs get everything first 💕\n\n$500/month — link in bio'],mysterious:['VIP is different 🖤\n\nlink in bio'],luxury:['VIP. $500/month 🖤\n\nlink in bio']},reactivation:{flirty:['been posting. you been missing it 😏\n\nlink in bio 💕'],confident:['still here. still creating. link in bio 😈'],warm:['been busy 💕\n\nlink in bio'],mysterious:['best stuff dropped recently 🖤\n\nlink in bio'],bold:['you came back. good. link in bio 😈'],luxury:['archive grows 🖤\n\nlink in bio']},lifestyle:{flirty:['just me 😏\n\nlink in bio'],warm:['real life 💕\n\nlink in bio'],confident:['living how I want 😈\n\nlink in bio'],mysterious:['more to me than what I post 🖤\n\nlink in bio'],luxury:['the lifestyle I built 🖤\n\nlink in bio'],bold:['no filter. link in bio 😈']}},
+  OF:{teaser:{flirty:['finally posting this 😏\n\nDM me for the full version 💕','you see this? there\'s more 😏\n\nDM me 💕'],confident:['you already know what this is 😈\n\nDM me.'],mysterious:['some things I only share in here 🖤\n\nDM me'],warm:['made this just for y\'all 💕\n\nDM me for customs'],bold:['yeah this happened 😈\n\nDM me'],luxury:['exclusive 🖤\n\nDM me']},ppv:{flirty:['new PPV just dropped 😏\n\ncheck your messages 💕'],confident:['PPV sent. you know what to do 😈'],bold:['new PPV. trust me. 😈'],warm:['sent something special 💕'],mysterious:['something new dropped 🖤\n\ncheck messages'],luxury:['exclusive drop. in your inbox 🖤']},subscriber_drive:{flirty:['you\'re already here — DM me 😏 💕'],confident:['you subscribed for a reason. DM me 😈'],warm:['I love when subscribers DM me 💕'],bold:['DM me. I respond. 😈'],mysterious:['real connection happens in DMs 🖤'],luxury:['exclusive access. DM me 🖤']},vault:{flirty:['everything I\'ve ever made 😏\n\n$150 lifetime — DM me'],confident:['vault. $150. everything. DM me 😈'],bold:['$150 for lifetime access 😈\n\nDM me'],warm:['vault open 💕\n\n$150 — DM me'],mysterious:['vault is different 🖤\n\n$150 — DM me'],luxury:['curated. $150 🖤\n\nDM me']},vip:{flirty:['VIP monthly 😏\n\n$500/month — DM me'],confident:['VIP. $500/month. DM me 😈'],bold:['VIP gets the best 😈\n\n$500/month — DM me'],warm:['VIP is for the ones really here 💕\n\n$500/month — DM me'],mysterious:['VIP is different 🖤\n\nDM me'],luxury:['VIP experience. $500/month 🖤\n\nDM me']},reactivation:{flirty:['been a minute 😏 new stuff dropped\n\nDM me 💕'],confident:['I kept creating. let\'s fix that. 😈\n\nDM me'],warm:['welcome back 💕\n\nnew stuff waiting'],mysterious:['archive grew 🖤'],bold:['you\'re back. good. DM me 😈'],luxury:['quality never stops 🖤']},lifestyle:{flirty:['just me 😏\n\nDM me 💕'],warm:['real life 💕\n\nDM me'],confident:['this is my actual life 😈'],mysterious:['more to me than content 🖤'],luxury:['the life I built 🖤'],bold:['no performance. 😈']}},
+};
+
+// ══════════════════════════════════════════════
+// STATE — XP derived, never stored directly
+// ══════════════════════════════════════════════
+const DEFAULT_STATE={
+  bonusXP:95,bonusTodayXP:0,completedDate:{},streak:2,
+  completed:{},weekDays:[],
+  jMain:'',jGrat:'',jWins:'',jShadow:'',boysEntry:'',mainEntry:'',gratEntry:'',winsEntry:'',
+  incomeLog:[],ivySaved:0,dadFund:0,freedomDone:{},msDone:{},
+  creators:{
+    india:{name:'India',handle:'@indianiorxo',monthlyRev:2000,goal:5000,contract:'signed',lastPost:null,notes:[]},
+    jada:{name:'Jada',handle:'Destiny',monthlyRev:0,goal:5000,contract:'signed',lastPost:null,notes:[]},
+  },
+  schedule:[],dmCount:0,dmCr:'india',
+  capPlats:['X','IG','OF'],
+  energy:0,p1:'',p2:'',p3:'',
+  dailyRating:0,weeklyRatings:{},promptIdx:0,promptResponses:{},shadowLog:[],
+  lastDate:'',
+  noteType:'win',
+};
+
+var S=Object.assign({},DEFAULT_STATE);
+
+function load(){
+  try{
+    var d=null;
+    try{d=localStorage.getItem('sovereign_v3');}catch(ex){d=null;}
+    if(d){
+      try{var p=JSON.parse(d);S=Object.assign({},DEFAULT_STATE,p);}catch(ex){}
+    }
+  }catch(e){}
+}
+function save(){
+  try{localStorage.setItem('sovereign_v3',JSON.stringify(S));}catch(e){
+    // Safari private mode - silently fail, app still works
+  }
+}
+
+// ── DAILY RESET ─────────────────────────────────────
+function checkReset(){
+  const now=new Date();
+  if(now.getHours()>=0&&now.getHours()<2)return;
+  const today=now.toISOString().split('T')[0];
+  if(S.lastDate&&S.lastDate!==today){
+    const prev=new Date(S.lastDate+'T12:00:00');
+    const diffDays=Math.round((now-prev)/(86400000));
+    const done=Object.values(S.completed).filter(Boolean).length;
+    if(diffDays===1&&done>=5)S.streak=(S.streak||0)+1;
+    else if(diffDays>1)S.streak=0;
+    S.completed={};S.completedDate={};S.bonusTodayXP=0;
+    S.dmCount=0;S.energy=0;S.p1='';S.p2='';S.p3='';S.dailyRating=0;
+  }
+  S.lastDate=today;
+  save();
+}
+
+// ── XP — fully derived, unhackable ─────────────────
+function calcXP(){
+  let t=0;
+  allQ().forEach(q=>{if(S.completed[q.id])t+=q.xp;});
+  return t+(S.bonusXP||0);
+}
+function calcTodayXP(){
+  const today=new Date().toISOString().split('T')[0];
+  let t=0;
+  allQ().forEach(q=>{
+    if(S.completed[q.id]&&S.completedDate&&S.completedDate[q.id]===today)t+=q.xp;
+  });
+  return t+(S.bonusTodayXP||0);
+}
+function awardBonus(amt,label){
+  if(amt<=0)return;
+  const old=Math.floor(calcXP()/XPL);
+  S.bonusXP=(S.bonusXP||0)+amt;
+  S.bonusTodayXP=(S.bonusTodayXP||0)+amt;
+  const nw=Math.floor(calcXP()/XPL);
+  save();if(nw>old){sndLvl();showLvl(nw+1);}
+  renderCard();showToast('+'+amt+' XP'+(label?' — '+label:''));flashQ();
+}
+
+// ── RENDER HUNTER CARD ──────────────────────────────
+function renderCard(){
+  const xp=calcXP();
+  const lvl=Math.floor(xp/XPL)+1;
+  const inLvl=xp%XPL;
+  const pct=Math.round(inLvl/XPL*100);
+  const rank=getRank(lvl);
+  let str=0,int_=0,end=0,cha=0,hunt=0,body=0,mind=0;
+  allQ().forEach(q=>{if(!S.completed[q.id])return;if(q.tags.includes('body')){body+=q.xp;end+=q.xp;str+=Math.floor(q.xp/2);}if(q.tags.includes('mind')){mind+=q.xp;int_+=q.xp;}if(q.tags.includes('hunt')){hunt+=q.xp;cha+=q.xp;}if(q.tags.includes('legacy')){str+=Math.floor(q.xp/2);}});
+  el('hcLvl',lvl);el('rankPill',rank);
+  el('xpTxt',inLvl+' / '+XPL);
+  const xf=document.getElementById('xpFill');if(xf)xf.style.width=pct+'%';
+  el('chipStreak',S.streak||0);el('chipToday',calcTodayXP());
+  el('chipDone',Object.values(S.completed).filter(Boolean).length);
+  el('s-str',Math.min(99,Math.floor(str/8)));el('s-int',Math.min(99,Math.floor(int_/8)));
+  el('s-end',Math.min(99,Math.floor(end/8)));el('s-cha',Math.min(99,Math.floor(cha/8)));
+  el('sc-hunt',hunt);el('sc-body',body);el('sc-mind',mind);
+  // Momentum
+  const mom=calcMomentum();
+  el('chipMom',mom);
+  const momEl=document.getElementById('momScore');
+  if(momEl){momEl.textContent=mom;momEl.style.color=mom>=70?'var(--green2)':mom>=40?'var(--gold2)':'var(--red)';}
+  const mf=document.getElementById('momFill');if(mf)mf.style.width=mom+'%';
+  el('momLabel',mom>=70?'HIGH MOMENTUM':mom>=40?'BUILDING':mom>=20?'GAINING':'COLD — START NOW');
+  el('momSub',Object.values(S.completed).filter(Boolean).length+' quests done today · '+rank);
+  el('gateTitle','[ DAILY GATE OPEN ]');
+  el('gateDesc',Object.values(S.completed).filter(Boolean).length+' quests completed · Keep going, '+rank+'.');
+}
+
+function getRank(lvl){let r=RANKS[0].l;RANKS.forEach(x=>{if(lvl>=x.m)r=x.l;});return r;}
+function allQ(){return Object.values(QUESTS).flat().flatMap(g=>g.quests||[]);}
+
+// ── MOMENTUM SCORE ─────────────────────────────────
+function calcMomentum(){
+  const total=allQ().length;
+  const done=Object.values(S.completed).filter(Boolean).length;
+  const base=total?Math.round(done/total*60):0;
+  const streakBonus=Math.min(20,Math.floor((S.streak||0)*3));
+  const dmBonus=Math.min(10,Math.floor((S.dmCount||0)/5));
+  const energyBonus=(S.energy||0)>=7?10:0;
+  return Math.min(100,base+streakBonus+dmBonus+energyBonus);
+}
+
+// ── INTELLIGENT ALERT ──────────────────────────────
+function renderIntelAlert(){
+  const wrap=document.getElementById('intelAlert');if(!wrap)return;
+  const now=new Date();
+  const h=now.getHours();
+  const today=now.toISOString().split('T')[0];
+  const done=Object.values(S.completed).filter(Boolean).length;
+  const total=allQ().length;
+  const dms=S.dmCount||0;
+  const ivySaved=S.ivySaved||0;
+  const totalInc=(S.incomeLog||[]).reduce((a,x)=>a+x.amount,0);
+  const india=(S.creators||{}).india;
+  const jada=(S.creators||{}).jada;
+
+  // Build alerts in priority order
+  let alert=null;
+
+  // CRITICAL: Legal
+  if(!S.completed['ll1']){
+    alert={type:'critical',title:'⚠ CRITICAL — NON-NEGOTIABLE',body:'NJ Legal Services — custody filing for Amour & your son has not been completed. This protects your family\'s legal foundation.',action:'Call NJ Legal Services today. Mark complete in LEGACY tab.'};
+  }
+  // CRITICAL: no posts today for either creator
+  else if(!S.completed['hv1']&&!S.completed['hv2']&&h>=10){
+    alert={type:'critical',title:'⚠ CONTENT NOT POSTED TODAY',body:'Neither India nor Jada has had content posted today. Every day without content is revenue left on the table.',action:'Open EMPIRE → post for at least one creator NOW.'};
+  }
+  // WARNING: DMs behind
+  else if(dms<20&&h>=14){
+    alert={type:'warning',title:'⚡ DM COUNT BEHIND PACE',body:`You've sent ${dms} DMs today. At this time you should be at 20+. This is the primary revenue driver — it cannot slip.`,action:'Open HUNT → send 10 DMs right now before anything else.'};
+  }
+  // WARNING: no income logged in 3+ days
+  else if(S.incomeLog&&S.incomeLog.length>0){
+    const lastLog=S.incomeLog[0];
+    const daysSince=Math.floor((now-new Date(lastLog.date))/(86400000));
+    if(daysSince>=3){
+      alert={type:'warning',title:'⚡ REVENUE NOT LOGGED IN '+daysSince+' DAYS',body:'You haven\'t logged income in '+daysSince+' days. Either money came in and isn\'t tracked, or revenue has stalled.',action:'Open VAULT → log income or diagnose the revenue gap.'};
+    }
+  }
+  // INFO: good momentum
+  else if(calcMomentum()>=70){
+    alert={type:'good',title:'✦ HIGH MOMENTUM — KING TATE',body:`${done} quests done · ${dms} DMs sent · Streak: ${S.streak||0} days. This is what it looks like when the system works.`,action:'Keep the pace. Lock in the day.'};
+  }
+  // INFO: morning prompt
+  else if(h<10&&!S.p1){
+    alert={type:'info',title:'🌅 MORNING — SET THE DAY',body:'You haven\'t set your top 3 priorities for today. The day without direction is a day lost.',action:'Fill in Morning Check-In below to lock in your priorities.'};
+  }
+  // INFO: ivy green progress
+  else if(ivySaved>0){
+    const pct=Math.round(ivySaved/4000*100);
+    alert={type:'info',title:`🌿 IVY GREEN — ${pct}% FUNDED`,body:`$${ivySaved.toLocaleString()} saved of $4,000 goal. $${(4000-ivySaved).toLocaleString()} remaining. At your current revenue this is achievable within months.`,action:'Every income entry moves this closer. Log income in VAULT.'};
+  }
+  // Default
+  else {
+    const mom=calcMomentum();
+    alert={type:'info',title:'[ DAILY GATE OPEN ]',body:`Momentum: ${mom}/100 · ${done}/${total} quests done · ${dms} DMs sent today. Execute. Everything counts.`,action:'The most important next action: send 10 DMs right now.'};
+  }
+
+  if(!alert){return;}
+  wrap.innerHTML=`<div class="intel-alert ia-${alert.type}">
+    <div class="ia-title">${alert.title}</div>
+    <div class="ia-body">${alert.body}</div>
+    <div class="ia-action">→ ${alert.action}</div>
+  </div>`;
+}
+
+// ── CREATOR HEALTH ──────────────────────────────────
+function renderCreatorHealth(){
+  const wrap=document.getElementById('creatorHealth');if(!wrap)return;
+  const creators=['india','jada'];
+  wrap.innerHTML=creators.map(key=>{
+    const c=S.creators[key];
+    const hasPosted=key==='india'?!!S.completed['hv1']:!!S.completed['hv2'];
+    const rev=c.monthlyRev||0;
+    const goal=c.goal||5000;
+    const pct=Math.round(rev/goal*100);
+    const dotColor=hasPosted?'var(--green2)':'var(--red)';
+    const statusText=hasPosted?'POSTED TODAY':'NOT POSTED';
+    const nameColor=key==='india'?'var(--gojo3)':'var(--pink2)';
+    return`<div class="ch-row">
+      <div>
+        <div class="ch-name" style="color:${nameColor};">${c.name.toUpperCase()} <span style="font-family:'Share Tech Mono',monospace;font-size:8px;color:var(--ghost);">${c.handle}</span></div>
+        <div style="font-family:'Share Tech Mono',monospace;font-size:8px;color:var(--ghost);margin-top:2px;">$${rev.toLocaleString()}/mo · ${pct}% of $${goal.toLocaleString()} goal · ${c.contract==='signed'?'✓ CONTRACT':'⏳ PENDING'}</div>
+      </div>
+      <div class="ch-status">
+        <div class="ch-dot" style="background:${dotColor};box-shadow:0 0 5px ${dotColor};"></div>
+        <div class="ch-stat-text" style="color:${dotColor};">${statusText}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ── GAP ANALYSIS ────────────────────────────────────
+function renderGapAnalysis(){
+  const currentRev=(((S.creators||{}).india||{}).monthlyRev||0)+(((S.creators||{}).jada||{}).monthlyRev||0);
+  const targetRev=15000;
+  const ivyReq=2500;
+  const gapToIvy=Math.max(0,ivyReq-currentRev);
+  const gapToTarget=targetRev-currentRev;
+  // ETA calculation: assume $500/month growth with consistent execution
+  const monthlyGrowthRate=500;
+  const etaMonths=gapToTarget>0?Math.ceil(gapToTarget/monthlyGrowthRate):0;
+  const creatorsNeeded=Math.ceil(targetRev/2000);
+  const runway=S.ivySaved>0?Math.floor((S.ivySaved*.6)/800):0; // rough estimate
+
+  el('gap-current','$'+currentRev.toLocaleString());
+  el('gap-ivy',gapToIvy===0?'READY':'$'+gapToIvy.toLocaleString());
+  const ivyEl=document.getElementById('gap-ivy');
+  if(ivyEl)ivyEl.style.color=gapToIvy===0?'var(--green2)':'var(--mana2)';
+  el('gap-eta',etaMonths>0?'~'+etaMonths+'mo':'ACHIEVED');
+  el('gap-eta-sub',etaMonths>0?'at +$'+monthlyGrowthRate+'/mo pace':'You\'re at goal');
+  el('gap-creators',creatorsNeeded);
+  el('gap-runway',runway>0?runway+'d':'Log income');
+  el('gap-runway-sub',runway>0?'days at current burn':'to calculate');
+}
+
+// ── QUEST SYSTEM ────────────────────────────────────
+function buildGroups(arr,cid){
+  const w=document.getElementById(cid);if(!w)return;w.innerHTML='';
+  arr.forEach(g=>{
+    if(!g.quests||!g.quests.length)return;
+    const done=g.quests.filter(q=>S.completed[q.id]).length;
+    const pct=done/g.quests.length*100;
+    const d=document.createElement('div');d.className='qg';d.id='qg-'+g.id;
+    d.innerHTML=`<div class="qg-hdr" onclick="toggleGrp('${g.id}')"><div class="qg-title">${g.label}<span class="qg-count" id="qgc-${g.id}">${done}/${g.quests.length}</span></div><div class="qg-xp">+${g.xp} XP</div></div><div class="qg-prog"><div class="qg-fill" id="qgf-${g.id}" style="width:${pct}%"></div></div><div id="qgi-${g.id}"></div>`;
+    w.appendChild(d);
+    const iw=document.getElementById('qgi-'+g.id);
+    g.quests.forEach(q=>{
+      const isDone=!!S.completed[q.id];
+      const tags=q.tags.map(t=>`<span class="tag t-${t}">${t}</span>`).join('');
+      const e=document.createElement('div');
+      e.className='qi'+(isDone?' done':'');e.id='qitem-'+q.id;
+      e.innerHTML=`<div class="qc${isDone?' on':''}" id="qc-${q.id}">${isDone?'✓':''}</div><div style="flex:1;"><div class="q-name">${q.name}</div><div class="q-meta"><span class="q-xp">+${q.xp} XP</span>${tags}</div></div>`;
+      e.onclick=()=>toggleQ(q,g.id);
+      iw.appendChild(e);
+    });
+  });
+}
+
+function toggleGrp(id){const w=document.getElementById('qgi-'+id);if(w)w.style.display=w.style.display==='none'?'':'none';}
+
+let _db={};
+function toggleQ(q,gid){
+  const now=Date.now();
+  if(_db[q.id]&&now-_db[q.id]<400)return;
+  _db[q.id]=now;
+  const was=!!S.completed[q.id];
+  const oldXP=calcXP();const oldLvl=Math.floor(oldXP/XPL);
+  if(!was){
+    S.completed[q.id]=true;
+    if(!S.completedDate)S.completedDate={};
+    S.completedDate[q.id]=new Date().toISOString().split('T')[0];
+    sndDone();flashQ();showToast('+'+q.xp+' XP GAINED');
+  } else {
+    S.completed[q.id]=false;
+    if(S.completedDate)delete S.completedDate[q.id];
+    sndUndo();showToast('−'+q.xp+' XP');
+  }
+  const qi=document.getElementById('qitem-'+q.id);
+  const qc=document.getElementById('qc-'+q.id);
+  if(qi&&qc){
+    if(S.completed[q.id]){qi.classList.add('done');qc.classList.add('on');qc.textContent='✓';}
+    else{qi.classList.remove('done');qc.classList.remove('on');qc.textContent='';}
+  }
+  updateGrp(gid);
+  const newXP=calcXP();const newLvl=Math.floor(newXP/XPL);
+  if(newLvl>oldLvl){sndLvl();showLvl(newLvl+1);}
+  renderCard();
+  // Re-render intel alert and creator health reactively
+  renderIntelAlert();renderCreatorHealth();
+  save();
+}
+
+function updateGrp(gid){
+  for(const arr of Object.values(QUESTS)){for(const g of arr){if(g.id===gid&&g.quests){const done=g.quests.filter(q=>S.completed[q.id]).length;const f=document.getElementById('qgf-'+g.id);if(f)f.style.width=(done/g.quests.length*100)+'%';const c=document.getElementById('qgc-'+g.id);if(c)c.textContent=done+'/'+g.quests.length;return;}}}
+}
+
+// ── WEEK TRACKER ────────────────────────────────────
+function renderWeek(){
+  const days=['MON','TUE','WED','THU','FRI','SAT','SUN'];
+  const ti=new Date().getDay()===0?6:new Date().getDay()-1;
+  const w=document.getElementById('weekTrack');if(!w)return;w.innerHTML='';
+  days.forEach((d,i)=>{
+    const e=document.createElement('div');
+    e.className='wd'+(S.weekDays.includes(i)?' done':'')+(i===ti?' today':'');
+    e.innerHTML=`<div class="wd-l">${d}</div><div class="wd-d"></div>`;
+    e.onclick=()=>{const idx=S.weekDays.indexOf(i);if(idx>-1)S.weekDays.splice(idx,1);else S.weekDays.push(i);save();renderWeek();};
+    w.appendChild(e);
+  });
+}
+
+// ── DMs ──────────────────────────────────────────────
+function addDMs(n){
+  S.dmCount=(S.dmCount||0)+n;
+  const pct=Math.min(100,Math.round(S.dmCount/50*100));
+  el('dmCount',S.dmCount);el('dmPct',pct+'%');
+  const b=document.getElementById('dmBar');if(b)b.style.width=pct+'%';
+  awardBonus(n);
+  if(S.dmCount>=50&&S.dmCount-n<50){showToast('50 DMs HIT ⚡ +50 XP BONUS');awardBonus(50);}
+  renderIntelAlert();save();
+}
+function resetDMs(){S.dmCount=0;el('dmCount',0);el('dmPct','0%');const b=document.getElementById('dmBar');if(b)b.style.width='0%';save();}
+function setDMCr(c){
+  S.dmCr=c;
+  document.getElementById('dme-india').className='cr-btn'+(c==='india'?' cr-india':'');
+  document.getElementById('dme-jada').className='cr-btn'+(c==='jada'?' cr-jada':'');
+  save();
+}
+
+// ── DM ENGINE ────────────────────────────────────────
+function analyzeDM(){
+  const msg=((document.getElementById('dme-msg')||{}).value||'').trim().toLowerCase();
+  if(!msg){showToast('PASTE A MESSAGE FIRST');return;}
+  let intent=null;
+  for(const it of INTENTS){if(it.detect(msg)){intent=it;break;}}
+  if(!intent)intent=INTENTS[0];
+  const responses=intent.responses();
+  const out=document.getElementById('dme-out');
+  out.innerHTML=`<div class="dme-intent" style="background:rgba(0,0,0,.3);color:${intent.color};border:1px solid ${intent.color};margin-bottom:10px;">DETECTED: ${intent.label}</div>`+
+    responses.map((r,i)=>`<div class="dme-resp"><div class="dme-resp-label">${r.l}</div><div class="dme-resp-text">${esc(r.t)}</div><button class="dme-copy" id="dmc-${i}" onclick="copyDM('${escJ(r.t)}','dmc-${i}')">📋 COPY</button></div>`).join('');
+  sndTick();
+}
+function copyDM(text,id){
+  cpy(text.replace(/\\n/g,'\n'));
+  const b=document.getElementById(id);
+  if(b){b.textContent='✓ COPIED';b.classList.add('ok');setTimeout(()=>{b.textContent='📋 COPY';b.classList.remove('ok');},2000);}
+  showToast('COPIED — SEND IT 💕');
+}
+
+// ── CREATOR PANEL ────────────────────────────────────
+let currentCr='india';
+function selectCr(c){
+  currentCr=c;
+  document.getElementById('emp-india').className='cr-btn'+(c==='india'?' cr-india':'');
+  document.getElementById('emp-jada').className='cr-btn'+(c==='jada'?' cr-jada':'');
+  renderCrPanel();
+}
+function renderCrPanel(){
+  const c=S.creators[currentCr];
+  const rev=c.monthlyRev||0;const goal=c.goal||5000;
+  const cut=Math.round(rev*.35);const pct=Math.min(100,Math.round(rev/goal*100));
+  const w=document.getElementById('crPanel');if(!w)return;
+  w.innerHTML=`<div class="rev-card">
+    <div class="rev-main">
+      <div><div class="rev-total">$${rev.toLocaleString()}</div><div style="font-family:'Share Tech Mono',monospace;font-size:8px;color:var(--ghost);margin-top:2px;">${c.name.toUpperCase()} · THIS MONTH</div></div>
+      <div style="text-align:right;"><div class="rev-cut-val">$${cut.toLocaleString()}</div><div style="font-family:'Share Tech Mono',monospace;font-size:8px;color:var(--ghost);margin-top:2px;">VELDT 35%</div></div>
+    </div>
+    <div class="rev-bar"><div class="rev-bar-fill" style="width:${pct}%;"></div></div>
+    <div class="rev-meta"><span>$0</span><span>${pct}% of $${goal.toLocaleString()} goal</span><span>$${goal.toLocaleString()}</span></div>
+  </div>
+  <div style="display:flex;gap:6px;margin-bottom:10px;">
+    <span style="padding:4px 10px;border-radius:3px;font-family:'Orbitron',monospace;font-size:8px;letter-spacing:1px;border:1px solid;${c.contract==='signed'?'background:rgba(0,204,102,.08);border-color:var(--green);color:var(--green2);':'background:rgba(221,170,34,.08);border-color:var(--gold);color:var(--gold2);'}">${c.contract==='signed'?'✓ CONTRACT SIGNED':'⏳ CONTRACT PENDING'}</span>
+    <button onclick="toggleContract()" style="padding:4px 10px;background:rgba(68,136,255,.08);border:1px solid var(--mana);border-radius:3px;color:var(--mana2);font-family:'Orbitron',monospace;font-size:7px;cursor:pointer;">TOGGLE</button>
+  </div>
+  <div style="background:var(--panel);border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-bottom:8px;">
+    <div style="padding:9px 12px;background:var(--panel2);border-bottom:1px solid var(--border);display:flex;justify-content:space-between;cursor:pointer;" onclick="toggleSec('revBody')">
+      <div style="font-family:'Orbitron',monospace;font-size:8px;letter-spacing:2px;color:var(--green2);">+ UPDATE REVENUE</div><div style="font-family:'Share Tech Mono',monospace;font-size:8px;color:var(--ghost);">TAP</div>
+    </div>
+    <div id="revBody" style="display:none;padding:12px;">
+      <div class="fr"><input class="inp" id="rev-amt" type="number" placeholder="Monthly revenue $" style="flex:1;margin-bottom:7px;"><input class="inp" id="rev-month" placeholder="Month" style="flex:1;margin-bottom:7px;"></div>
+      <button class="btn btn-green" onclick="updateRev()">SAVE +10 XP</button>
+    </div>
+  </div>
+  <div style="background:var(--panel);border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-bottom:8px;">
+    <div style="padding:9px 12px;background:var(--panel2);border-bottom:1px solid var(--border);display:flex;justify-content:space-between;cursor:pointer;" onclick="toggleSec('noteBody')">
+      <div style="font-family:'Orbitron',monospace;font-size:8px;letter-spacing:2px;color:var(--gojo3);">+ ADD PERFORMANCE NOTE</div><div style="font-family:'Share Tech Mono',monospace;font-size:8px;color:var(--ghost);">TAP</div>
+    </div>
+    <div id="noteBody" style="display:none;padding:12px;">
+      <div class="nt-types">
+        <button class="nt-btn nt-win${S.noteType==='win'?' sel':''}" id="nt-win" onclick="setNT('win')">✅ WIN</button>
+        <button class="nt-btn nt-focus${S.noteType==='focus'?' sel':''}" id="nt-focus" onclick="setNT('focus')">🎯 FOCUS</button>
+        <button class="nt-btn nt-action${S.noteType==='action'?' sel':''}" id="nt-action" onclick="setNT('action')">⚡ ACTION</button>
+      </div>
+      <textarea class="ta" id="note-text" style="min-height:60px;" placeholder="Note..."></textarea>
+
+```
+  <button class="btn" onclick="addNote()">SAVE NOTE</button>
+</div>
+```
+
+  </div>
+  <div style="font-family:'Orbitron',monospace;font-size:7px;letter-spacing:2px;color:var(--ghost);margin-bottom:6px;padding:3px 0;border-bottom:1px solid var(--border);">RECENT NOTES</div>
+  <div id="crNotes">${renderNotes(c.notes||[])}</div>`;
+  updateEmpireStats();
+}
+function setNT(t){S.noteType=t;['win','focus','action'].forEach(x=>{const b=document.getElementById('nt-'+x);if(b)b.classList.toggle('sel',x===t);});}
+function renderNotes(notes){
+  if(!notes.length)return'<div style="text-align:center;padding:10px;font-family:\'Share Tech Mono\',monospace;font-size:9px;color:var(--ghost);">NO NOTES YET</div>';
+  return notes.slice().reverse().slice(0,5).map(n=>`<div style="padding:8px 0;border-bottom:1px solid var(--border);"><div style="font-family:'Orbitron',monospace;font-size:7px;letter-spacing:1px;color:${n.type==='win'?'var(--green2)':n.type==='focus'?'var(--gold2)':'var(--mana2)'};margin-bottom:3px;">${n.type.toUpperCase()} · ${n.date}</div><div style="font-size:12px;color:var(--dim);">${esc(n.text)}</div></div>`).join('');
+}
+function toggleContract(){const c=S.creators[currentCr];c.contract=c.contract==='signed'?'pending':'signed';save();renderCrPanel();showToast('CONTRACT UPDATED');}
+function updateRev(){
+  const amt=parseFloat((document.getElementById('rev-amt')||{}).value)||0;
+  if(!amt){showToast('AMOUNT REQUIRED');return;}
+  S.creators[currentCr].monthlyRev=amt;
+  S.creators[currentCr].lastPost=new Date().toISOString().split('T')[0];
+  document.getElementById('rev-amt').value='';
+  toggleSec('revBody');renderCrPanel();renderCreatorHealth();renderGapAnalysis();renderCard();
+  awardBonus(10,'REVENUE UPDATED');save();
+}
+function addNote(){
+  const text=(document.getElementById('note-text')||{}).value.trim();if(!text){showToast('NOTE REQUIRED');return;}
+  if(!S.creators[currentCr].notes)S.creators[currentCr].notes=[];
+  S.creators[currentCr].notes.push({type:S.noteType||'win',text,date:new Date().toLocaleDateString()});
+  document.getElementById('note-text').value='';toggleSec('noteBody');renderCrPanel();save();showToast('NOTE SAVED');
+}
+function updateEmpireStats(){
+  const iRev=S.creators.india.monthlyRev||0;
+  const jRev=S.creators.jada.monthlyRev||0;
+  const total=iRev+jRev;
+  el('emp-rev','$'+total.toLocaleString());
+  el('emp-cut','$'+Math.round(total*.35).toLocaleString());
+}
+
+// ── CAPTION ENGINE ───────────────────────────────────
+let capPlats=new Set([‘X’,‘IG’,‘OF’]);
+function toggleCP(p){
+const e=document.getElementById(‘cp’+p);
+if(capPlats.has(p)){if(capPlats.size===1)return;capPlats.delete(p);if(e)e.style.opacity=’.3’;}
+else{capPlats.add(p);if(e)e.style.opacity=‘1’;}
+}
+function genCap(){
+const desc=(document.getElementById(‘cap-desc’)||{}).value.trim();
+const type=(document.getElementById(‘cap-type’)||{}).value||‘teaser’;
+const vibe=(document.getElementById(‘cap-vibe’)||{}).value||‘flirty’;
+if(!desc){showToast(‘DESCRIBE THE CONTENT’);return;}
+const out=document.getElementById(‘cap-out’);if(!out)return;
+let html=’’;
+const limits={X:280,IG:2200,OF:1000};
+const platLabels={X:‘𝕏 X’,IG:‘📸 INSTAGRAM’,OF:‘💙 ONLYFANS’};
+const platColors={X:’#e8e8ff’,IG:’#ff88aa’,OF:’#44aaff’};
+capPlats.forEach(p=>{
+const bank=CAPS[p];if(!bank)return;
+const tb=bank[type]||bank.teaser;
+const arr=tb[vibe]||tb.flirty||Object.values(tb)[0]||[];
+const cap=arr[Math.floor(Math.random()*arr.length)]||‘link in bio 🖤’;
+const hashtags=capHash(p,type);
+const full=cap+(p===‘IG’?’\n\n’+hashtags.join(’ ‘):’’);
+const chars=cap.length;const lim=limits[p]||1000;
+const cc=chars>lim?‘var(–red)’:chars>lim*.85?‘var(–gold2)’:‘var(–green2)’;
+html+=`<div class="cap-out"> <div class="cap-plat-hdr" style="color:${platColors[p]};">${platLabels[p]} <span style="font-family:'Share Tech Mono',monospace;font-size:8px;color:${cc};">${chars}/${lim}</span></div> <div class="cap-text">${esc(cap)}</div> <div class="cap-tags">${hashtags.map(h=>`<span class="cap-tag">${h}</span>`).join('')}</div> <div class="cap-acts"> <button class="cap-copy cap-copy-cap" onclick="cpyBtn('${escJ(full)}',this,'📋')">📋 CAPTION</button> <button class="cap-copy cap-copy-hash" onclick="cpyBtn('${escJ(hashtags.join(' '))}',this,'#')">COPY #</button> <button class="cap-regen" onclick="regenCap(this,'${p}','${type}','${vibe}')">↻</button> </div> </div>`;
+});
+out.innerHTML=html;sndTick();awardBonus(5,‘CAPTIONS GENERATED’);
+}
+function capHash(p,type){
+const base=[’#Veldt’,’#VeldtManagement’];
+const h={X:{teaser:[’#NSFW’,’#OnlyFansPromo’,’#AdultContent’,’#ContentCreator’],ppv:[’#PPV’,’#NewContent’,’#NSFW’],subscriber_drive:[’#OnlyFansPromo’,’#Subscribe’],vault:[’#VaultAccess’],vip:[’#VIPAccess’],reactivation:[’#NewContent’],lifestyle:[’#ContentCreator’,’#BlackCreator’]},IG:{teaser:[’#ContentCreator’,’#BlackGirlMagic’,’#Melanin’,’#ModelLife’,’#BodyPositivity’,’#Confidence’,’#CreatorLife’],ppv:[’#ContentCreator’,’#ExclusiveContent’],subscriber_drive:[’#Subscribe’,’#LinkInBio’],vault:[’#ExclusiveContent’],vip:[’#VIPAccess’],reactivation:[’#ContentCreator’,’#BackAtIt’],lifestyle:[’#BlackGirlMagic’,’#Melanin’,’#LifestyleGoals’,’#ModelLife’,’#Vibes’]},OF:{teaser:[’#NewContent’,’#ExclusiveContent’],ppv:[’#PPV’],subscriber_drive:[’#Subscribe’],vault:[’#VaultAccess’],vip:[’#VIPAccess’],reactivation:[’#NewContent’],lifestyle:[’#CreatorLifestyle’]}};
+const lim={X:6,IG:14,OF:6};
+return[…new Set([…base,…((h[p]||{})[type]||(h[p]||{}).teaser||[])])].slice(0,lim[p]||6);
+}
+function regenCap(btn,p,type,vibe){
+const bank=CAPS[p];if(!bank)return;
+const tb=bank[type]||bank.teaser;
+const arr=tb[vibe]||tb.flirty||Object.values(tb)[0]||[];
+const cap=arr[Math.floor(Math.random()*arr.length)]||‘link in bio 🖤’;
+const parent=btn.closest(’.cap-out’);if(!parent)return;
+const ct=parent.querySelector(’.cap-text’);if(ct)ct.innerHTML=esc(cap);
+showToast(‘REGENERATED ↻’);
+}
+function cpyBtn(text,btn,label){
+cpy(text.replace(/\n/g,’\n’));
+if(btn){const o=btn.textContent;btn.textContent=‘✓’;btn.classList.add(‘ok’);setTimeout(()=>{btn.textContent=o;btn.classList.remove(‘ok’);},2000);}
+showToast(’COPIED ’+label);
+}
+
+// ── SCHEDULE ─────────────────────────────────────────
+function addSched(){
+const day=(document.getElementById(‘sc-day’)||{}).value;
+const plat=(document.getElementById(‘sc-plat’)||{}).value;
+const time=(document.getElementById(‘sc-time’)||{}).value.trim()||’’;
+const who=(document.getElementById(‘sc-who’)||{}).value.trim()||‘India’;
+const content=(document.getElementById(‘sc-content’)||{}).value.trim();
+if(!content){showToast(‘CONTENT REQUIRED’);return;}
+if(!S.schedule)S.schedule=[];
+S.schedule.push({id:‘s’+Date.now(),day,plat,time,who,content});
+document.getElementById(‘sc-content’).value=’’;
+renderSched();save();awardBonus(5,‘SCHEDULED’);
+}
+function renderSched(){
+const w=document.getElementById(‘schedList’);if(!w)return;
+const items=S.schedule||[];
+if(!items.length){w.innerHTML=’<div style="text-align:center;padding:10px;font-family:\'Share Tech Mono\',monospace;font-size:9px;color:var(--ghost);">NO POSTS SCHEDULED</div>’;return;}
+const days=[‘Mon’,‘Tue’,‘Wed’,‘Thu’,‘Fri’,‘Sat’,‘Sun’];
+let html=’’;
+days.forEach(day=>{
+const posts=items.filter(p=>p.day===day);if(!posts.length)return;
+html+=`<div style="margin-bottom:8px;"><div style="font-family:'Orbitron',monospace;font-size:7px;letter-spacing:2px;color:var(--mana2);margin-bottom:4px;padding:3px 0;border-bottom:1px solid var(--border);">${day.toUpperCase()}</div>`;
+posts.forEach(p=>{
+const pc={‘X’:‘pt-x’,‘Instagram’:‘pt-ig’,‘OnlyFans’:‘pt-of’}[p.plat]||‘pt-x’;
+html+=`<div style="display:flex;align-items:center;gap:7px;padding:7px 0;border-bottom:1px solid var(--border);"><span style="font-family:'Orbitron',monospace;font-size:7px;padding:2px 6px;border-radius:2px;flex-shrink:0;${p.plat==='X'?'background:rgba(255,255,255,.08);color:#e8e8ff;border:1px solid rgba(255,255,255,.12);':p.plat==='Instagram'?'background:rgba(255,100,150,.08);color:#ff88aa;border:1px solid rgba(255,100,150,.15);':'background:rgba(0,170,255,.08);color:#44aaff;border:1px solid rgba(0,170,255,.15);'}">${p.plat}</span><span style="flex:1;font-size:12px;color:#e8e8ff;">${esc(p.content)}</span><span style="font-family:'Share Tech Mono',monospace;font-size:8px;color:var(--ghost);">${p.time}</span></div>`;
+});
+html+=’</div>’;
+});
+w.innerHTML=html;
+}
+
+// ── VAULT ─────────────────────────────────────────────
+function logInc(){
+const src=(document.getElementById(‘inc-src’)||{}).value.trim();
+const amt=parseFloat((document.getElementById(‘inc-amt’)||{}).value)||0;
+const note=(document.getElementById(‘inc-note’)||{}).value.trim();
+if(!src||!amt){showToast(‘SOURCE AND AMOUNT REQUIRED’);return;}
+if(!S.incomeLog)S.incomeLog=[];
+S.incomeLog.unshift({src,amount:amt,note,date:new Date().toLocaleDateString()});
+document.getElementById(‘inc-src’).value=’’;
+document.getElementById(‘inc-amt’).value=’’;
+document.getElementById(‘inc-note’).value=’’;
+toggleSec(‘incBody’);renderVault();
+awardBonus(Math.round(amt/10),‘INCOME LOGGED’);
+save();renderIntelAlert();renderGapAnalysis();
+}
+function renderVault(){
+const logs=S.incomeLog||[];
+const total=logs.reduce((a,x)=>a+x.amount,0);
+el(‘vaultTotal’,’$’+total.toLocaleString());
+el(‘s60’,’$’+Math.round(total*.6).toLocaleString());
+el(‘s30’,’$’+Math.round(total*.3).toLocaleString());
+el(‘s10’,’$’+Math.round(total*.1).toLocaleString());
+const iw=document.getElementById(‘incLog’);
+if(iw){
+iw.innerHTML=logs.length?logs.slice(0,12).map(l=>`<div class="inc-item"><div><div class="inc-source">${esc(l.src)}</div><div class="inc-date">${l.date}${l.note?' · '+esc(l.note):''}</div></div><div class="inc-amt">+$${l.amount.toLocaleString()}</div></div>`).join(’’):’<div style="text-align:center;padding:14px;font-family:\'Share Tech Mono\',monospace;font-size:9px;color:var(--ghost);">NO INCOME LOGGED YET</div>’;
+}
+renderMilestones(total);renderIvy();
+}
+function addIvy(){
+const v=parseFloat((document.getElementById(‘ivy-add’)||{}).value)||0;if(!v)return;
+S.ivySaved=(S.ivySaved||0)+v;
+document.getElementById(‘ivy-add’).value=’’;
+renderIvy();save();awardBonus(5,‘IVY GREEN FUND 🌿’);renderIntelAlert();
+}
+function renderIvy(){
+const s=S.ivySaved||0;const g=4000;const pct=Math.min(100,Math.round(s/g*100));
+[‘ivyFill’,‘ivyFill2’].forEach(id=>{const e=document.getElementById(id);if(e)e.style.width=pct+’%’;});
+[‘ivyPct’,‘ivyPct2’].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent=pct+’%’;});
+[‘ivySaved’,‘ivySaved2’].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent=s.toLocaleString();});
+}
+function addDad(){
+const v=parseFloat((document.getElementById(‘dad-add’)||{}).value)||0;if(!v)return;
+S.dadFund=(S.dadFund||0)+v;
+document.getElementById(‘dad-add’).value=’’;
+el(‘dadFund’,’$’+S.dadFund.toLocaleString());save();awardBonus(5,‘DAD FUND ❤️’);
+}
+function renderMilestones(total){
+const w=document.getElementById(‘msList’);if(!w)return;
+w.innerHTML=MILESTONES.map((m,i)=>{
+const done=total>=m.t||!!S.msDone[i];
+return`<div class="ms"><div class="ms-icon">${m.i}</div><div style="flex:1;"><div class="ms-title${done?' done':''}">${m.l}</div><div class="ms-target">$${m.t.toLocaleString()}</div>${!done?`<div class="ms-mini-bar"><div class="ms-mini-fill" style="width:${Math.min(100,Math.round(total/m.t*100))}%"></div></div>`:''}</div><div class="ms-check" onclick="toggleMs(${i})" style="cursor:pointer;">${done?'✅':'○'}</div></div>`;
+}).join(’’);
+}
+function toggleMs(i){S.msDone[i]=!S.msDone[i];if(S.msDone[i]){awardBonus(50,‘MILESTONE UNLOCKED ✅’);}renderVault();save();}
+function genInv(){
+const to=(document.getElementById(‘inv-to’)||{}).value.trim();
+const month=(document.getElementById(‘inv-month’)||{}).value.trim();
+const amt=parseFloat((document.getElementById(‘inv-amt’)||{}).value)||0;
+if(!to||!amt){showToast(‘FILL IN DETAILS’);return;}
+const veldt=Math.round(amt*.35);
+const out=document.getElementById(‘invOut’);
+out.innerHTML=`<div class="inv-prev"><div style="display:flex;justify-content:space-between;margin-bottom:12px;"><div><div class="inv-brand">VELDT</div><div style="font-family:'Share Tech Mono',monospace;font-size:8px;color:var(--ghost);margin-top:2px;">Creator Management · NYC<br>king.veldt@gmail.com</div></div><div style="text-align:right;font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--mana2);">VLT-${Date.now().toString().slice(-5)}<br>${month}</div></div>
+
+  <div class="inv-row"><span style="color:var(--ghost);">Invoice To</span><span style="color:#e8e8ff;font-weight:600;">${esc(to)}</span></div>
+  <div class="inv-row"><span style="color:var(--ghost);">Services</span><span style="color:#e8e8ff;font-weight:600;">Creator Management — 35%</span></div>
+  <div class="inv-row"><span style="color:var(--ghost);">Creator Revenue</span><span style="color:#e8e8ff;font-weight:600;">$${amt.toLocaleString()}</span></div>
+  <div class="inv-row"><span style="color:var(--ghost);">Veldt Fee (35%)</span><span style="color:#e8e8ff;font-weight:600;">$${veldt.toLocaleString()}</span></div>
+  <div class="inv-row"><span style="color:var(--ghost);">Creator Keeps (65%)</span><span style="color:#e8e8ff;font-weight:600;">$${(amt-veldt).toLocaleString()}</span></div>
+  <div class="inv-total">DUE: $${veldt.toLocaleString()}</div></div>`;
+  showToast('INVOICE GENERATED');
+}
+
+// ── LAWS ───────────────────────────────────────────
+function buildLaws(){
+const w=document.getElementById(‘lawsList’);if(!w)return;
+w.innerHTML=LAWS.map(l=>`<div class="law"><div class="law-n">${l.n}</div><div><div class="law-t">${l.t}</div><div class="law-s">${l.s}</div></div></div>`).join(’’);
+}
+
+// ── FREEDOM MILESTONES ────────────────────────────
+function renderFreedom(){
+const w=document.getElementById(‘freedomList’);if(!w)return;
+w.innerHTML=FREEDOM_ITEMS.map((m,i)=>`<div class="fm" onclick="toggleFreedom(${i})"><div class="fm-icon">${m.i}</div><div class="fm-text" style="${S.freedomDone[i]?'text-decoration:line-through;color:var(--ghost);':'color:#e8e8ff;'}">${m.t}</div><div class="fm-check">${S.freedomDone[i]?'✅':'○'}</div></div>`).join(’’);
+}
+function toggleFreedom(i){S.freedomDone[i]=!S.freedomDone[i];if(S.freedomDone[i]){awardBonus(50,‘FREEDOM MILESTONE ✅’);}renderFreedom();save();}
+
+// ── JOURNAL ──────────────────────────────────────
+function saveField(fieldId,stateKey){
+var _jf=document.getElementById(fieldId);S[stateKey]=_jf?_jf.value:’’;save();awardBonus(10,‘JOURNAL SAVED’);
+}
+function saveShadow(){
+const text=(document.getElementById(‘jShadow’)||{}).value.trim();if(!text)return;
+if(!S.shadowLog)S.shadowLog=[];
+S.shadowLog.unshift({text,date:new Date().toLocaleDateString()});
+document.getElementById(‘jShadow’).value=’’;
+renderShadowLog();save();awardBonus(10,‘SHADOW LOGGED’);
+}
+function renderShadowLog(){
+const w=document.getElementById(‘shadowLog’);if(!w)return;
+const e=S.shadowLog||[];
+w.innerHTML=e.slice(0,5).map(x=>`<div class="shadow-entry"><div class="se-date">${x.date}</div><div class="se-text">${esc(x.text)}</div></div>`).join(’’);
+}
+
+// ── SOVEREIGN ────────────────────────────────────
+function buildDailyRating(){
+const w=document.getElementById(‘dailyRatingRow’);if(!w)return;w.innerHTML=’’;
+for(let i=1;i<=10;i++){
+const b=document.createElement(‘div’);b.className=‘r-btn’+(S.dailyRating===i?’ sel’:’’);
+b.textContent=i;b.onclick=()=>{S.dailyRating=i;save();buildDailyRating();showToast(‘TODAY RATED ‘+i+’/10’);};
+w.appendChild(b);
+}
+}
+function buildWeeklyAssess(){
+const w=document.getElementById(‘weeklyAssess’);if(!w)return;
+w.innerHTML=WEEKLY_DOMAINS.map((d,i)=>`<div style="margin-bottom:10px;"><div style="font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--mana2);letter-spacing:1px;margin-bottom:4px;">${d.toUpperCase()}</div><div style="display:flex;gap:4px;">${[1,2,3,4,5,6,7,8,9,10].map(n=>{const sel=(S.weeklyRatings[i]||0)>=n;return`<div onclick="setWR(${i},${n})" style="flex:1;padding:5px 2px;text-align:center;background:${sel?'rgba(112,0,255,.2)':'#03030a'};border:1px solid ${sel?'var(--gojo)':'var(--border)'};border-radius:3px;cursor:pointer;font-family:'Orbitron',monospace;font-size:9px;color:${sel?'var(--gojo3)':'var(--ghost)'};transition:all .2s;">${n}</div>`;}).join('')}</div></div>`).join(’’);
+}
+function setWR(d,v){S.weeklyRatings[d]=v;buildWeeklyAssess();}
+function saveWeekly(){save();awardBonus(30,‘WEEKLY ASSESSMENT’);}
+function buildAffirmations(){
+const w=document.getElementById(‘affList’);if(!w)return;
+// Rotate — show 4 different ones based on day of week
+const day=new Date().getDay();
+const start=day%3;
+const subset=[…AFFIRMATIONS.slice(start*4,(start*4)+4),…AFFIRMATIONS.slice(0,Math.max(0,4-(AFFIRMATIONS.length-start*4)))];
+w.innerHTML=subset.slice(0,4).map((a,i)=>`<div class="aff"><div class="aff-num">0${i+1}</div><div class="aff-text">${a}</div></div>`).join(’’);
+}
+function loadPrompt(){
+const idx=S.promptIdx||0;
+const p=JOURNAL_PROMPTS[idx%JOURNAL_PROMPTS.length];
+el(‘todayPrompt’,p);el(‘jPrompt’,p);
+const r=document.getElementById(‘promptResp’);if(r)r.value=(S.promptResponses||{})[idx]||’’;
+}
+function nextPrompt(){S.promptIdx=((S.promptIdx||0)+1)%JOURNAL_PROMPTS.length;save();loadPrompt();}
+function savePrompt(){
+const text=(document.getElementById(‘promptResp’)||{}).value.trim();if(!text)return;
+if(!S.promptResponses)S.promptResponses={};
+S.promptResponses[S.promptIdx||0]=text;
+save();awardBonus(10,‘PROMPT SAVED’);
+}
+// Checkin
+function buildEnergyRow(){
+const w=document.getElementById(‘energyRow’);if(!w)return;w.innerHTML=’’;
+for(let i=1;i<=10;i++){
+const b=document.createElement(‘div’);b.className=‘r-btn’+(S.energy===i?’ sel’:’’);
+b.textContent=i;b.onclick=()=>{S.energy=i;save();buildEnergyRow();el(‘energyDisplay’,i+’ / 10’);showToast(‘ENERGY SET ‘+i+’/10’);renderCard();};
+w.appendChild(b);
+}
+}
+function saveCheckin(){
+S.p1=(document.getElementById(‘p1’)||{}).value||’’;S.p2=(document.getElementById(‘p2’)||{}).value||’’;S.p3=(document.getElementById(‘p3’)||{}).value||’’;
+save();awardBonus(25,‘MORNING LOCKED IN’);renderIntelAlert();
+}
+
+// ── NAVIGATION ─────────────────────────────────────
+function showTab(id,btn){
+document.querySelectorAll(’.sec’).forEach(s=>s.classList.remove(‘active’));
+document.querySelectorAll(’.nt’).forEach(b=>b.classList.remove(‘active’));
+document.querySelectorAll(’.bnb’).forEach(b=>b.classList.remove(‘active’));
+const sec=document.getElementById(‘sec-’+id);if(sec)sec.classList.add(‘active’);
+if(btn)btn.classList.add(‘active’);
+// Sync bottom nav
+const bnbs=document.querySelectorAll(’.bnb’);
+const order=[‘brief’,‘hunt’,‘empire’,‘body’,‘mind’,‘legacy’,‘vault’,‘sovereign’];
+const idx=order.indexOf(id);if(idx>=0&&bnbs[idx])bnbs[idx].classList.add(‘active’);
+document.getElementById(‘sa’).scrollTop=0;
+}
+function toggleSec(id){const e=document.getElementById(id);if(e)e.style.display=e.style.display===‘none’?‘block’:‘none’;}
+
+// ── LEVEL UP MODAL ──────────────────────────────────
+function showLvl(num){
+el(‘lvlNum’,num);
+el(‘lvlDesc’,LVL_MSGS[(num-2)%LVL_MSGS.length]+’ Level ‘+num+’.’);
+document.getElementById(‘lvl-modal’).classList.add(‘show’);
+}
+function closeLvl(){document.getElementById(‘lvl-modal’).classList.remove(‘show’);}
+
+// ── AUDIO ────────────────────────────────────────────
+function tone(f,t,d,v,dl=0){try{const c=new(window.AudioContext||window.webkitAudioContext)();const o=c.createOscillator();const g=c.createGain();o.connect(g);g.connect(c.destination);o.type=t;o.frequency.setValueAtTime(f,c.currentTime+dl);g.gain.setValueAtTime(0,c.currentTime+dl);g.gain.linearRampToValueAtTime(v,c.currentTime+dl+.01);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+dl+d);o.start(c.currentTime+dl);o.stop(c.currentTime+dl+d+.05);}catch(e){}}
+function sndDone(){tone(440,‘sine’,.15,.12);tone(660,‘sine’,.15,.12,.1);tone(880,‘sine’,.2,.1,.2);}
+function sndUndo(){tone(300,‘sine’,.1,.08);tone(200,‘sine’,.1,.08,.1);}
+function sndLvl(){[262,330,392,523,660,784,1047].forEach((f,i)=>tone(f,‘sine’,.25,.1,i*.1));}
+function sndTick(){tone(660,‘sine’,.1,.05);tone(880,‘sine’,.1,.04,.1);}
+function sndAwaken(){tone(110,‘sine’,.5,.06);tone(220,‘sine’,.4,.06,.3);tone(440,‘sine’,.3,.08,.7);tone(880,‘sine’,.3,.06,1.1);}
+
+// ── UTILS ─────────────────────────────────────────────
+function el(id,v){const e=document.getElementById(id);if(e)e.textContent=v;}
+function esc(t){return(t||’’).replace(/&/g,’&’).replace(/</g,’<’).replace(/>/g,’>’).replace(/\n/g,’<br>’);}
+function escJ(t){return(t||’’).replace(/\/g,’\\’).replace(/’/g,”\’”).replace(/\n/g,’\n’);}
+function cpy(text){navigator.clipboard.writeText(text).catch(()=>{const t=document.createElement(‘textarea’);t.value=text;document.body.appendChild(t);t.select();document.execCommand(‘copy’);document.body.removeChild(t);});}
+function flashQ(){const f=document.getElementById(‘qf’);f.classList.remove(‘pop’);void f.offsetWidth;f.classList.add(‘pop’);}
+let _tt;
+function showToast(msg){const t=document.getElementById(‘toast’);t.textContent=msg;t.classList.add(‘show’);clearTimeout(_tt);_tt=setTimeout(()=>t.classList.remove(‘show’),2000);}
+function setDate(){
+const days=[‘SUNDAY’,‘MONDAY’,‘TUESDAY’,‘WEDNESDAY’,‘THURSDAY’,‘FRIDAY’,‘SATURDAY’];
+const months=[‘JAN’,‘FEB’,‘MAR’,‘APR’,‘MAY’,‘JUN’,‘JUL’,‘AUG’,‘SEP’,‘OCT’,‘NOV’,‘DEC’];
+const n=new Date();const str=days[n.getDay()]+’ · ‘+months[n.getMonth()]+’ ‘+n.getDate();
+el(‘hdrDate’,str);el(‘jDate’,months[n.getMonth()]+’ ‘+n.getDate()+’, ’+n.getFullYear());
+const bd=document.getElementById(‘boysDate’);if(bd)bd.textContent=str;
+}
+function initParticles(){
+const w=document.getElementById(‘pts’);
+const c=[‘rgba(112,0,255,.9)’,‘rgba(68,136,255,.9)’,‘rgba(150,80,255,.7)’,‘rgba(80,140,255,.7)’];
+for(let i=0;i<25;i++){const p=document.createElement(‘div’);p.className=‘mp’;const sz=.5+Math.random()*2;const col=c[Math.floor(Math.random()*c.length)];p.style.cssText=`left:${Math.random()*100}%;width:${sz}px;height:${sz}px;background:${col};box-shadow:0 0 ${sz*4}px ${col};animation-duration:${12+Math.random()*20}s;animation-delay:${Math.random()*18}s;`;w.appendChild(p);}
+}
+
+// ══════════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════════
+function init(){window._inited=true;
+const run=(fn,name)=>{try{fn();}catch(e){console.warn(‘Init step failed:’,name,e);}};
+run(()=>{load();checkReset();setDate();initParticles();},‘core’);
+const aq=document.getElementById(‘awkQuote’);
+if(aq)aq.textContent=AWK_QUOTES[new Date().getDay()%AWK_QUOTES.length];
+const bp=document.getElementById(‘boysPrompt’);
+if(bp)bp.textContent=BOYS_PROMPTS[new Date().getDay()%BOYS_PROMPTS.length];
+run(()=>{buildGroups(QUESTS.hunt,‘g-hunt’);},‘quests-hunt’);
+run(()=>{buildGroups(QUESTS.body,‘g-body’);},‘quests-body’);
+run(()=>{buildGroups(QUESTS.mind,‘g-mind’);},‘quests-mind’);
+run(()=>{buildGroups(QUESTS.legacy,‘g-legacy’);},‘quests-legacy’);
+run(()=>{buildGroups(QUESTS.vault,‘g-vault’);},‘quests-vault’);
+run(()=>{buildGroups(QUESTS.code,‘g-code’);},‘quests-code’);
+run(()=>{buildLaws();buildEnergyRow();buildDailyRating();buildWeeklyAssess();buildAffirmations();},‘static’);
+run(()=>{renderWeek();renderFreedom();renderShadowLog();renderSched();loadPrompt();},‘renders-a’);
+run(()=>{renderCreatorHealth();renderGapAnalysis();renderVault();renderIvy();renderCard();},‘renders-b’);
+run(()=>{renderIntelAlert();selectCr(‘india’);updateEmpireStats();},‘renders-c’);
+run(()=>{
+if(S.p1){const e=document.getElementById(‘p1’);if(e)e.value=S.p1;}
+if(S.p2){const e=document.getElementById(‘p2’);if(e)e.value=S.p2;}
+if(S.p3){const e=document.getElementById(‘p3’);if(e)e.value=S.p3;}
+if(S.energy){el(‘energyDisplay’,S.energy+’ / 10’);}
+if(S.mainEntry){const e=document.getElementById(‘jMain’);if(e)e.value=S.mainEntry;}
+if(S.gratEntry){const e=document.getElementById(‘jGrat’);if(e)e.value=S.gratEntry;}
+if(S.winsEntry){const e=document.getElementById(‘jWins’);if(e)e.value=S.winsEntry;}
+if(S.boysEntry){const e=document.getElementById(‘jBoys’);if(e)e.value=S.boysEntry;}
+el(‘dadFund’,’$’+(S.dadFund||0).toLocaleString());
+},‘restore’);
+setInterval(save,30000);
+}
+
+// AWAKENING → INIT
+// Robust: works on Vercel, PWA, slow networks — always dismisses
+// AWAKENING — fires independently of init()
+// App shows first, then init runs. Errors in init never block the screen.
+function showApp(){
+try{
+var a=document.getElementById(‘awk’);
+if(a)a.style.cssText=‘display:none!important;’;
+}catch(e){
+try{document.getElementById(‘awk’).style.display=‘none’;}catch(e2){}
+}
+}
+function dismissAwk(){
+window._awkDismissed=true;
+showApp();
+setTimeout(function(){
+try{init();}catch(e){console.error(‘init failed:’,e);}
+},50);
+}
+
+// Tap to skip
+try{document.getElementById(‘awk’).addEventListener(‘click’,function(){dismissAwk();});}catch(e){}
+
+// Auto-dismiss: 3s primary, 4s backup, 5s nuclear
+setTimeout(function(){if(!window._awkDismissed)dismissAwk();},3000);
+setTimeout(function(){if(!window._awkDismissed)dismissAwk();},4000);
+setTimeout(function(){
+try{document.getElementById(‘awk’).style.display=‘none’;}catch(e){}
+try{if(!window._inited&&typeof init===‘function’){init();}}catch(e){}
+},5000);
+
+try{sndAwaken();}catch(e){}
+</script>
+
+</body>
+</html>
